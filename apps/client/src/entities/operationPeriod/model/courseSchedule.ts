@@ -1,6 +1,6 @@
 import { COURSE_SCHEDULE_TYPE_LABEL, SESSION_CLOSE_TIME, SESSION_OPEN_TIME } from '@allcll/common';
 import type { IOperationPeriodDetail } from '@/entities/operationPeriod/model/operationPeriod';
-import { formatMonthDayWithDay } from '@/shared/lib/time';
+import { formatMonthDayWithDay, getTodayKST } from '@/shared/lib/time';
 
 export interface ISchedulePeriod {
   startDate: string;
@@ -33,16 +33,12 @@ const SCHEDULE_OPERATION_TYPE = { registration: 'REGISTRATION', change: 'CHANGE'
 export const getScheduleName = (kind: ScheduleKind) => COURSE_SCHEDULE_TYPE_LABEL[SCHEDULE_OPERATION_TYPE[kind]];
 
 const DAY_MS = 24 * 60 * 60 * 1000;
-const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
 
 /** 'YYYY-MM-DDTHH:mm:ss' 에서 날짜(YYYY-MM-DD)만 꺼냅니다. */
 const toDay = (dateTime: string) => dateTime.split('T')[0];
 
 /** 그 날(KST)의 그 시각입니다. 기기 타임존과 무관하도록 +09:00 을 붙입니다. */
 const atKST = (day: string, time: string) => new Date(`${day}T${time}:00+09:00`);
-
-/** 그 순간의 KST 날짜(YYYY-MM-DD)입니다. */
-const toKSTDay = (date: Date) => new Date(date.getTime() + KST_OFFSET_MS).toISOString().split('T')[0];
 
 const nextDay = (day: string) => new Date(new Date(`${day}T00:00:00Z`).getTime() + DAY_MS).toISOString().split('T')[0];
 
@@ -103,7 +99,7 @@ const isScheduleDay = (schedule: ICourseSchedule, day: string) =>
 
 /** 지금이 신청 시간(신청 날 10~17시)인지 봅니다. 이 시간에는 실시간 여석을 보여줍니다. */
 export function isSessionTime(schedule: ICourseSchedule, now = new Date()): boolean {
-  const today = toKSTDay(now);
+  const today = getTodayKST(now);
 
   return (
     isScheduleDay(schedule, today) && atKST(today, SESSION_OPEN_TIME) <= now && now < atKST(today, SESSION_CLOSE_TIME)
@@ -122,7 +118,7 @@ export function getNextSessionDay(schedule: ICourseSchedule, now = new Date()): 
 
   if (!lastDay) return undefined;
 
-  for (let day = toKSTDay(now); day <= lastDay; day = nextDay(day)) {
+  for (let day = getTodayKST(now); day <= lastDay; day = nextDay(day)) {
     if (atKST(day, SESSION_OPEN_TIME) > now && isScheduleDay(schedule, day)) return day;
   }
 
@@ -161,7 +157,7 @@ export function isPreSeatTime(
  * 실시간 여석과 전체 학년 여석이 이 시각에만 바뀌므로, 그때만 다시 그리면 됩니다.
  */
 export function getMsUntilNextBoundary(now = new Date()): number {
-  const today = toKSTDay(now);
+  const today = getTodayKST(now);
   const boundaries = [
     atKST(today, SESSION_OPEN_TIME),
     atKST(today, SESSION_CLOSE_TIME),
