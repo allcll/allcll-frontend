@@ -7,7 +7,8 @@ import useWishesPreSeats from '@/entities/subjectAggregate/model/useWishesPreSea
 
 import useSearchRank from '@/features/filtering/lib/useSearchRank.ts';
 import useFilteringSubjects from '@/features/filtering/lib/useFilteringSubjects.ts';
-import { PRESEAT_CLOSE_TIME } from '@/entities/operationPeriod/model/usePreSeatPeriod';
+import { SESSION_CLOSE_TIME, SESSION_OPEN_TIME } from '@allcll/common';
+import { getNextSessionDay } from '@/entities/operationPeriod/model/courseSchedule';
 import { useCourseSchedule } from '@/entities/operationPeriod/model/useCourseSchedule';
 import { formatMonthDayWithDay } from '@/shared/lib/time.ts';
 
@@ -33,9 +34,9 @@ export interface ISubjectSearch {
 
 function PreSeatComponent() {
   const filters = useAlarmSearchStore(state => state.filters);
+  // 다음 신청 날 10시에 실시간 여석이 다시 열립니다.
   const schedule = useCourseSchedule();
-  /** 변경 기간이 시작되는 날부터 실시간 여석이 다시 열린다 */
-  const liveOpenDate = schedule && formatMonthDayWithDay(schedule.change.startDate);
+  const nextSessionDay = getNextSessionDay(schedule);
 
   return (
     <Flex direction="column">
@@ -43,11 +44,12 @@ function PreSeatComponent() {
         <Heading level={2}>전체 학년 여석</Heading>
 
         <SupportingText>
-          변경 기간 수강신청 전, 전체 학년의 여석을 보여줍니다.
-          {liveOpenDate && (
+          지금은 마지막으로 확인한 전체 학년 여석을 보여드립니다.
+          {nextSessionDay && (
             <>
               <br />
-              실시간 기능은 {liveOpenDate} {PRESEAT_CLOSE_TIME}에 시작될 예정입니다.
+              실시간 여석은 {formatMonthDayWithDay(nextSessionDay)} {SESSION_OPEN_TIME}~{SESSION_CLOSE_TIME}에 확인할 수
+              있습니다.
             </>
           )}
         </SupportingText>
