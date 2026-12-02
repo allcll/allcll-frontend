@@ -1,10 +1,15 @@
 import NoneLayout from '@/shared/ui/NoneLayout';
 import { Button, NotificationIcon } from '@allcll/allcll-ui';
 
-function PreSeatWillAvailable() {
+interface IPreSeatWillAvailable {
+  /** 마지막 학교 일정 이름입니다. 정규학기는 수강정정, 계절학기는 수강신청입니다. */
+  scheduleName: string;
+}
+
+function PreSeatWillAvailable({ scheduleName }: Readonly<IPreSeatWillAvailable>) {
   return (
     <NoneLayout
-      title="수강 정정 기간이 종료되었습니다"
+      title={`${scheduleName} 기간이 종료되었습니다`}
       description="수강 신청 고생 많으셨습니다. 다음 학기에 만나요."
       icon={NotificationIcon}
     >
