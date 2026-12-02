@@ -52,8 +52,13 @@ export const SEMESTERS: ISemesterInfo[] = [
 
 export const CURRENT_SEMESTER = SEMESTERS[0];
 
-// 메인 배너 수강신청 일정 표기 (날짜는 operation-period API 에서 구합니다)
-export const BANNER_PERIOD_LABEL = '수강신청 기간';
+/**
+ * 학교 수강신청 시간(KST)입니다.
+ * 학년별·전학년·계절 수강신청과 수강정정 모두 신청 날 10~17시에 열립니다.
+ * 어드민 기간은 날짜 단위라 시각은 여기서 정합니다.
+ */
+export const SESSION_OPEN_TIME = '10:00';
+export const SESSION_CLOSE_TIME = '17:00';
 
-// admin 크롤러 — 이 시각 이전에는 계절 여석 크롤링, 이후에는 일반 여석 크롤링 토글을 표시
-export const CRAWLER_SEASON_DATE = '2026-12-04T00:00:00+09:00';
+/** 학기 코드(SUMMER_26, WINTER_26 등)로 여름·겨울 계절학기인지 판단합니다. */
+export const isSeasonSemester = (semesterCode: string) => /^(SUMMER|WINTER)_/.test(semesterCode);

@@ -2,7 +2,13 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useToastNotification } from '@allcll/common';
 import { fetchJsonOnAPI, fetchOnAPI } from '@/utils/api';
 import { addRequestLog } from '@/utils/log/adminApiLogs';
-import { OPERATION_TYPE_LABEL, type OperationType } from '@allcll/common';
+import {
+  COURSE_SCHEDULE_TYPE_LABEL,
+  COURSE_SCHEDULE_TYPES,
+  OPERATION_TYPE_LABEL,
+  type OperationType,
+  type PeriodType,
+} from '@allcll/common';
 
 export const SERVICE_OPERATION_TYPES: OperationType[] = ['TIMETABLE', 'BASKETS', 'SIMULATION', 'LIVE', 'PRESEAT'];
 
@@ -11,8 +17,14 @@ export const SERVICE_OPERATIONS = SERVICE_OPERATION_TYPES.map(operationType => (
   label: OPERATION_TYPE_LABEL[operationType],
 }));
 
+/** 학교 수강신청 일정입니다. 이 기간 평일 10~17시에는 사용자 화면에 실시간 여석을 보여줍니다. */
+export const COURSE_SCHEDULE_OPERATIONS = COURSE_SCHEDULE_TYPES.map(operationType => ({
+  operationType,
+  label: COURSE_SCHEDULE_TYPE_LABEL[operationType],
+}));
+
 export interface IOperationPeriodDetail {
-  operationType: OperationType;
+  operationType: PeriodType;
   startDate: string; // LocalDateTime (YYYY-MM-DDTHH:mm:ss)
   endDate: string;
   message: string | null;
@@ -25,7 +37,7 @@ export interface IOperationPeriodsResponse {
 }
 
 export interface IOperationPeriodRequest {
-  operationType: OperationType;
+  operationType: PeriodType;
   startDate: string;
   endDate: string;
   message: string | null;
@@ -60,6 +72,9 @@ const postOperationPeriod = async (semesterCode: string, body: IOperationPeriodR
   }
 };
 
+// 어드민 API 는 같은 IP 의 쓰기 요청을 1초에 한 번만 받으므로(초과하면 429) 요청 사이를 띄웁니다.
+const WRITE_INTERVAL_MS = 1100;
+
 // POST /api/admin/operation-period (일괄 저장 API가 없어 operationType당 순차 호출)
 export function useSaveOperationPeriods() {
   const toast = useToastNotification.getState().addToast;
@@ -67,8 +82,10 @@ export function useSaveOperationPeriods() {
 
   return useMutation({
     mutationFn: async ({ semesterCode, periods }: { semesterCode: string; periods: IOperationPeriodRequest[] }) => {
-      for (const period of periods) {
-        await postOperationPeriod(semesterCode, period);
+      for (const [index, period] of periods.entries()) {
+        // 쓰기 제한 때문에 한 건씩 차례로 보내야 해서 반복문 안에서 기다립니다.
+        if (index > 0) await new Promise(resolve => setTimeout(resolve, WRITE_INTERVAL_MS)); // NOSONAR
+        await postOperationPeriod(semesterCode, period); // NOSONAR
       }
     },
     onSuccess: () => {

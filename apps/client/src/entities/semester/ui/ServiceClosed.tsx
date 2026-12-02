@@ -1,8 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Button, Card, Flex, Heading, SupportingText, TextLink } from '@allcll/allcll-ui';
 
-import { ServiceSemester } from '@/entities/semester/api/semester.ts';
-import { formatSchedulePeriod, useCourseSchedule } from '@/entities/operationPeriod/model/useCourseSchedule';
+import type { ServiceSemester } from '@/entities/semester/api/semester.ts';
+import {
+  formatSchedulePeriod,
+  getCurrentSchedule,
+  getScheduleName,
+} from '@/entities/operationPeriod/model/courseSchedule';
+import { useCourseSchedule } from '@/entities/operationPeriod/model/useCourseSchedule';
 
 interface IServiceClosed {
   data: ServiceSemester;
@@ -11,7 +16,7 @@ interface IServiceClosed {
 function ServiceClosed({ data }: IServiceClosed) {
   const isSemesterExpired = data.service?.endDate && data.service.endDate < new Date();
   const schedule = useCourseSchedule();
-  const registrationPeriod = schedule && formatSchedulePeriod(schedule.registration);
+  const currentSchedule = getCurrentSchedule(schedule);
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen min-w-[250px] bg-gray-100 px-4">
@@ -36,8 +41,16 @@ function ServiceClosed({ data }: IServiceClosed) {
           ) : (
             <>
               <Heading level={2}>다음 서비스 기간 안내</Heading>
-              <SupportingText>{data.semesterValue}학기 수강신청</SupportingText>
-              <SupportingText>{registrationPeriod}</SupportingText>
+              {currentSchedule ? (
+                <>
+                  <SupportingText>
+                    {data.semesterValue}학기 {getScheduleName(currentSchedule.kind)}
+                  </SupportingText>
+                  <SupportingText>{formatSchedulePeriod(currentSchedule.period)}</SupportingText>
+                </>
+              ) : (
+                <SupportingText>자세한 일정은 추후 공지 예정입니다.</SupportingText>
+              )}
             </>
           )}
 

@@ -68,11 +68,11 @@ const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
  * KST 기준으로 읽기 위해 UTC 로 9시간 밀어 둔 시각.
  * getUTC* 로만 읽어야 하므로 밖으로 내보내지 않고, 아래 함수들을 통해서만 사용합니다.
  */
-const getShiftedNowKST = () => new Date(Date.now() + KST_OFFSET_MS);
+const getShiftedKST = (date: Date) => new Date(date.getTime() + KST_OFFSET_MS);
 
-/** 기기 타임존과 무관한 KST 기준 오늘 날짜 (YYYY-MM-DD) */
-export function getTodayKST(): string {
-  return getShiftedNowKST().toISOString().split('T')[0];
+/** 기기 타임존과 무관한 KST 기준 날짜 (YYYY-MM-DD). 날짜를 넘기지 않으면 오늘입니다. */
+export function getTodayKST(date = new Date()): string {
+  return getShiftedKST(date).toISOString().split('T')[0];
 }
 
 const DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
