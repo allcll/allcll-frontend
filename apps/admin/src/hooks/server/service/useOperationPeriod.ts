@@ -2,7 +2,13 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useToastNotification } from '@allcll/common';
 import { fetchJsonOnAPI, fetchOnAPI } from '@/utils/api';
 import { addRequestLog } from '@/utils/log/adminApiLogs';
-import { OPERATION_TYPE_LABEL, type OperationType } from '@allcll/common';
+import {
+  COURSE_SCHEDULE_TYPE_LABEL,
+  COURSE_SCHEDULE_TYPES,
+  OPERATION_TYPE_LABEL,
+  type OperationType,
+  type PeriodType,
+} from '@allcll/common';
 
 export const SERVICE_OPERATION_TYPES: OperationType[] = ['TIMETABLE', 'BASKETS', 'SIMULATION', 'LIVE', 'PRESEAT'];
 
@@ -11,8 +17,14 @@ export const SERVICE_OPERATIONS = SERVICE_OPERATION_TYPES.map(operationType => (
   label: OPERATION_TYPE_LABEL[operationType],
 }));
 
+/** 학교 수강신청 일정입니다. 이 기간 평일 10~17시에는 사용자 화면에 실시간 여석을 보여줍니다. */
+export const COURSE_SCHEDULE_OPERATIONS = COURSE_SCHEDULE_TYPES.map(operationType => ({
+  operationType,
+  label: COURSE_SCHEDULE_TYPE_LABEL[operationType],
+}));
+
 export interface IOperationPeriodDetail {
-  operationType: OperationType;
+  operationType: PeriodType;
   startDate: string; // LocalDateTime (YYYY-MM-DDTHH:mm:ss)
   endDate: string;
   message: string | null;
@@ -25,7 +37,7 @@ export interface IOperationPeriodsResponse {
 }
 
 export interface IOperationPeriodRequest {
-  operationType: OperationType;
+  operationType: PeriodType;
   startDate: string;
   endDate: string;
   message: string | null;
