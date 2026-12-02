@@ -3,12 +3,14 @@ import LivePinnedCourses from '@/widgets/live/pin/ui/LivePinnedCourses';
 import PreSeat from '@/widgets/live/preSeat/ui/PreSeatComponent';
 import PinSearchSideBar from '@/widgets/live/pin/ui/PinSearchSideBar';
 import { Flex, Grid, TextLink } from '@allcll/allcll-ui';
+import { isSeasonSemester } from '@allcll/common';
 import { Helmet } from 'react-helmet';
 import PinSearchBottomSheet from '@/widgets/live/pin/ui/PinSearchBottomSheet';
 import RealtimeTable from '@/widgets/live/board/ui/RealtimeTable';
 import useAlarmModalStore from '@/features/live/pin/model/useAlarmModalStore';
 import usePreSeatGate from '@/entities/seat/model/usePreSeatGate';
 import usePreRealSeats from '@/entities/seat/api/usePreRealSeats';
+import useServiceSemester from '@/entities/semester/model/useServiceSemester';
 import PageContainer from '@/shared/ui/PageContainer';
 import PageHeader from '@/shared/ui/PageHeader';
 
@@ -58,11 +60,15 @@ function Live() {
 export default Live;
 
 function LiveMainContent({ isPreSeatAvailable }: { isPreSeatAvailable: boolean }) {
+  const { data: semester } = useServiceSemester();
+  const isSeason = semester ? isSeasonSemester(semester.semesterCode) : false;
+
   if (isPreSeatAvailable) {
     return <PreSeat />;
   }
 
-  return <RealtimeTable title="교양과목" />;
+  // 계절학기에는 교양뿐 아니라 개설된 전체 과목의 여석을 보여줍니다.
+  return <RealtimeTable title={isSeason ? '전체 과목' : '교양과목'} />;
 }
 
 function SearchOverlay({ isMobile, isOpen, onClose }: { isMobile: boolean; isOpen: boolean; onClose: () => void }) {
