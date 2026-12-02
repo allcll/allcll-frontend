@@ -103,7 +103,7 @@ function SubjectBody({ tableTitles }: Readonly<{ tableTitles: HeadTitle<SseSubje
     return (
       <tr>
         <td colSpan={HeadTitles.length}>
-          <SystemChecking />;
+          <SystemChecking />
         </td>
       </tr>
     );
