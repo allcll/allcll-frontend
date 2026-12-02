@@ -118,8 +118,7 @@ export function getNextSessionDay(schedule: ICourseSchedule, now = new Date()): 
   const lastDay = SCHEDULE_KINDS.map(kind => schedule[kind])
     .filter((period): period is ISchedulePeriod => !!period)
     .map(period => toDay(period.endDate))
-    .sort()
-    .pop();
+    .reduce<string | undefined>((latest, day) => (!latest || day > latest ? day : latest), undefined);
 
   if (!lastDay) return undefined;
 
