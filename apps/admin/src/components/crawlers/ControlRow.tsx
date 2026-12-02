@@ -5,15 +5,16 @@ interface ControlRowProps {
   label: string;
   checked: boolean;
   onToggle: () => void;
+  disabled?: boolean;
 }
 
-export default function ControlRow({ label, checked, onToggle }: ControlRowProps) {
+export default function ControlRow({ label, checked, onToggle, disabled }: ControlRowProps) {
   const toggleId = useId();
 
   return (
     <Flex justify="between" align="center" className="w-full">
       <Label htmlFor={toggleId}>{label}</Label>
-      <Toggle id={toggleId} checked={checked} onCheckedChange={() => onToggle()} />
+      <Toggle id={toggleId} checked={checked} disabled={disabled} onCheckedChange={() => onToggle()} />
     </Flex>
   );
 }

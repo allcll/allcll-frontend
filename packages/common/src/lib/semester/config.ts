@@ -60,8 +60,5 @@ export const CURRENT_SEMESTER = SEMESTERS[0];
 export const SESSION_OPEN_TIME = '10:00';
 export const SESSION_CLOSE_TIME = '17:00';
 
-// admin 크롤러 — 이 시각 이전에는 계절 여석 크롤링, 이후에는 일반 여석 크롤링 토글을 표시
-export const CRAWLER_SEASON_DATE = '2026-12-04T00:00:00+09:00';
-
 /** 학기 코드(SUMMER_26, WINTER_26 등)로 여름·겨울 계절학기인지 판단합니다. */
 export const isSeasonSemester = (semesterCode: string) => /^(SUMMER|WINTER)_/.test(semesterCode);
