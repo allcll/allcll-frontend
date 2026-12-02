@@ -32,7 +32,7 @@ const FIELD_HINT: Partial<Record<IOperationPeriodRequest['operationType'], strin
 
 const toPeriodInputs = (details: IOperationPeriodDetail[] = []): IPeriodInput[] =>
   PERIOD_FIELDS.map(({ operationType }) => {
-    const detail = details.find(d => d.operationType === operationType);
+    const detail = details.find(periodDetail => periodDetail.operationType === operationType);
     return {
       startDate: detail?.startDate.slice(0, 10) ?? '',
       endDate: detail?.endDate.slice(0, 10) ?? '',

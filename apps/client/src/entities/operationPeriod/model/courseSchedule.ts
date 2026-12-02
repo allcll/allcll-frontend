@@ -50,7 +50,7 @@ export function formatSchedulePeriod(period: ISchedulePeriod): string {
 /** 운영 기간 응답에서 학교 수강신청 일정(REGISTRATION, CHANGE)을 꺼냅니다. */
 export function getCourseSchedule(periods: IOperationPeriodDetail[]): ICourseSchedule {
   const pick = (operationType: IOperationPeriodDetail['operationType']) => {
-    const period = periods.find(p => p.operationType === operationType);
+    const period = periods.find(detail => detail.operationType === operationType);
     return period && { startDate: period.startDate, endDate: period.endDate };
   };
 
