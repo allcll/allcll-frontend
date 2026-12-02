@@ -8,7 +8,7 @@ interface ControlRowProps {
   disabled?: boolean;
 }
 
-export default function ControlRow({ label, checked, onToggle, disabled }: ControlRowProps) {
+export default function ControlRow({ label, checked, onToggle, disabled }: Readonly<ControlRowProps>) {
   const toggleId = useId();
 
   return (

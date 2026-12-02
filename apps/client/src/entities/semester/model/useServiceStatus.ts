@@ -5,7 +5,7 @@ import type { ServiceSemester } from '@/entities/semester/api/semester';
  * 어드민에 운영 기간을 넣지 않았을 때 닫아 두는 서비스입니다.
  * 실시간 여석은 신청 기간에만 의미가 있어 닫고, 나머지 서비스는 기간이 없으면 엽니다.
  */
-const CLOSED_WHEN_UNSET = ['live'];
+const CLOSED_WHEN_UNSET = new Set(['live']);
 
 export type ServiceStatus = 'loading' | 'open' | 'closed';
 
@@ -40,7 +40,7 @@ function useServiceStatus(serviceId: string) {
     semester,
     isPending,
     isError,
-    isClosedWhenUnset: CLOSED_WHEN_UNSET.includes(serviceId),
+    isClosedWhenUnset: CLOSED_WHEN_UNSET.has(serviceId),
   });
 
   return { status, semester, error };

@@ -83,8 +83,9 @@ export function useSaveOperationPeriods() {
   return useMutation({
     mutationFn: async ({ semesterCode, periods }: { semesterCode: string; periods: IOperationPeriodRequest[] }) => {
       for (const [index, period] of periods.entries()) {
-        if (index > 0) await new Promise(resolve => setTimeout(resolve, WRITE_INTERVAL_MS));
-        await postOperationPeriod(semesterCode, period);
+        // 쓰기 제한 때문에 한 건씩 차례로 보내야 해서 반복문 안에서 기다립니다.
+        if (index > 0) await new Promise(resolve => setTimeout(resolve, WRITE_INTERVAL_MS)); // NOSONAR
+        await postOperationPeriod(semesterCode, period); // NOSONAR
       }
     },
     onSuccess: () => {
