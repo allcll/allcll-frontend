@@ -72,6 +72,9 @@ const postOperationPeriod = async (semesterCode: string, body: IOperationPeriodR
   }
 };
 
+// 어드민 API 는 같은 IP 의 쓰기 요청을 1초에 한 번만 받으므로(초과하면 429) 요청 사이를 띄웁니다.
+const WRITE_INTERVAL_MS = 1100;
+
 // POST /api/admin/operation-period (일괄 저장 API가 없어 operationType당 순차 호출)
 export function useSaveOperationPeriods() {
   const toast = useToastNotification.getState().addToast;
@@ -79,7 +82,8 @@ export function useSaveOperationPeriods() {
 
   return useMutation({
     mutationFn: async ({ semesterCode, periods }: { semesterCode: string; periods: IOperationPeriodRequest[] }) => {
-      for (const period of periods) {
+      for (const [index, period] of periods.entries()) {
+        if (index > 0) await new Promise(resolve => setTimeout(resolve, WRITE_INTERVAL_MS));
         await postOperationPeriod(semesterCode, period);
       }
     },
