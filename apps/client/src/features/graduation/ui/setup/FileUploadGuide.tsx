@@ -54,7 +54,7 @@ const FileUploadGuide = () => {
           <p>
             ※ <span className="text-primary-500 font-semibold">연계전공</span>은 졸업 요건 검사를 지원하지 않아 업로드가
             실패하거나 결과가 다르게 표시될 수 있습니다.{' '}
-            <span className="text-primary-500 font-semibold">지원 여부를 검토 중이니 양해 부탁드립니다.</span>
+            <span className="text-primary-500 font-semibold">현재 지원 여부를 검토 중입니다.</span>
           </p>
         </div>
       </Flex>
