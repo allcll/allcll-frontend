@@ -42,6 +42,7 @@ import CertificationEditModal from '@/features/graduation/ui/dashboard/Certifica
 import { useUpdateEnglishCertMutation } from '@/features/graduation/lib/useUpdateEnglishCertMutation';
 import PageContainer from '@/shared/ui/PageContainer';
 import PageHeader from '@/shared/ui/PageHeader';
+import UnsupportedMajorNotice from '@/shared/ui/UnsupportedMajorNotice';
 
 function GraduationDashboardPage() {
   const isMobile = useMobile();
@@ -269,7 +270,7 @@ function GraduationDashboardPage() {
           <EarnedCoursesSection courses={courses} />
 
           <Flex justify="between" align="center">
-            <div></div>
+            <UnsupportedMajorNotice variant="compact" />
 
             <Flex justify="end" align="center" gap={2}>
               {analyzedAt && <span className="text-sm text-gray-400">{formatDateLong(analyzedAt)} 분석</span>}

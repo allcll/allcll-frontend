@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Button, Flex, Heading } from '@allcll/allcll-ui';
+import { Button, Card, Flex, Heading, WarningIcon } from '@allcll/allcll-ui';
+import UnsupportedMajorNotice from '@/shared/ui/UnsupportedMajorNotice';
 import { JolupSteps } from '@/features/graduation/lib/useJolupSteps.ts';
 import FileUploadGuide from '@/features/graduation/ui/setup/FileUploadGuide.tsx';
 import { JolupStepsProps } from '@/features/graduation/model/types.ts';
@@ -27,6 +28,17 @@ const StepContent = ({ step, nextStep, prevStep, isDepartmentNotFound, setIsDepa
       return (
         <Flex direction="column" gap={6}>
           <FileUpload nextStep={nextStep} prevStep={prevStep} file={uploadedFile} onFileSelected={setUploadedFile} />
+          <Card variant="outlined" className="w-full mx-auto p-8">
+            <Flex direction="column" gap={3}>
+              <Flex align="center" gap={2}>
+                <WarningIcon className="w-5 h-5 text-gray-300" />
+                <Heading level={3}>지원하지 않는 항목 안내</Heading>
+              </Flex>
+              <div className="ml-1 text-gray-600 text-xs sm:text-sm">
+                <UnsupportedMajorNotice />
+              </div>
+            </Flex>
+          </Card>
           <FileUploadGuide />
         </Flex>
       );

@@ -1,9 +1,8 @@
 import { Card, Heading, Flex, WarningIcon, TextLink } from '@allcll/allcll-ui';
 import { NavLink } from 'react-router-dom';
-
 const FileUploadGuide = () => {
   return (
-    <Card variant="outlined" className="w-full mx-auto p-8 mt-2">
+    <Card variant="outlined" className="w-full mx-auto p-8">
       <Flex direction="column" gap={3}>
         <Flex align="center" gap={2}>
           <WarningIcon className="w-5 h-5 text-gray-300" />
@@ -50,11 +49,6 @@ const FileUploadGuide = () => {
           <p>
             ※ 업로드한 엑셀 파일은{' '}
             <span className="text-primary-500 font-semibold">서버에 별도로 저장되지 않습니다.</span>
-          </p>
-          <p>
-            ※ <span className="text-primary-500 font-semibold">연계전공</span>은 졸업 요건 검사를 지원하지 않아 업로드가
-            실패하거나 결과가 다르게 표시될 수 있습니다.{' '}
-            <span className="text-primary-500 font-semibold">현재 지원 여부를 검토 중입니다.</span>
           </p>
         </div>
       </Flex>

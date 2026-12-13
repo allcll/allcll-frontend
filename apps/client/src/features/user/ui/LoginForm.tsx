@@ -18,6 +18,7 @@ import useLoginConfirm from '../lib/useLoginConfirm';
 import { useLogin } from '@/entities/user/model/useAuth';
 import LoginConfirmationDialog from './LoginConformDialog';
 import LoginErrorNotice from './LoginErrorNotice';
+import UnsupportedMajorNotice from '@/shared/ui/UnsupportedMajorNotice';
 import { type ILoginErrorView, toLoginErrorView } from '../lib/loginErrors.ts';
 
 interface ILoginFormProps {
@@ -119,9 +120,7 @@ function LoginForm({ onSuccess }: ILoginFormProps) {
 
           <Flex direction="column" gap={2}>
             <SupportingText className="break-keep">
-              ※ <span className="font-semibold text-primary-500">부전공, 전과생, 연계전공, 편입생</span>의 경우 과목
-              인정 기준에 따라 일부 결과가 실제 졸업요건과 다르게 표시될 수 있습니다. 결과는{' '}
-              <span className="font-semibold text-primary-500">참고용</span>으로 확인해 주세요.
+              <UnsupportedMajorNotice />
               <br />※ <span className="font-semibold text-primary-500">비밀번호는 즉시 폐기</span>하며, 저장되지
               않습니다.
               <br />※ ALLCLL 로그인 시{' '}
