@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { Flex, Banner, Button, Heading, LoadingState, Tabs, TextLink } from '@allcll/allcll-ui';
+import { Flex, Banner, Button, Heading, LoadingState, Notice, Tabs, TextLink } from '@allcll/allcll-ui';
 import {
   CategoryEarnedCoursesModal,
   CategoryProgressCard,
@@ -269,8 +269,12 @@ function GraduationDashboardPage() {
 
           <EarnedCoursesSection courses={courses} />
 
+          <Notice title="지원하지 않는 항목 안내">
+            <UnsupportedMajorNotice />
+          </Notice>
+
           <Flex justify="between" align="center">
-            <UnsupportedMajorNotice variant="compact" />
+            <div></div>
 
             <Flex justify="end" align="center" gap={2}>
               {analyzedAt && <span className="text-sm text-gray-400">{formatDateLong(analyzedAt)} 분석</span>}
