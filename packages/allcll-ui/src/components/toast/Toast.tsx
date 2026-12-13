@@ -1,7 +1,8 @@
+import type { ReactNode } from 'react';
 import { CloseIcon, NotificationIcon } from '../../icons';
 
 interface ToastProps {
-  message: string;
+  message: ReactNode;
   onClose: () => void;
 }
 
