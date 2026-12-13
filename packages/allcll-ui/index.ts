@@ -13,6 +13,7 @@ export { default as IconButton } from './src/components/icon-button/IconButton';
 export { default as Input } from './src/components/input/Input';
 export { default as LoadingState } from './src/components/loading-state/LoadingState';
 export { default as Label } from './src/components/label/Label';
+export { default as Notice } from './src/components/notice/Notice';
 export { default as Select } from './src/components/select/Select';
 export { default as RangeSlider } from './src/components/range-slider/RangeSlider';
 export { default as SearchableSelect } from './src/components/searchable-select/SearchableSelect';
