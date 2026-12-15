@@ -1,6 +1,5 @@
 import { Fragment } from 'react';
 import { Tooltip } from '@allcll/allcll-ui';
-import { UNSUPPORTED_TARGET_NAMES } from '@/shared/config/unsupported';
 
 interface UnsupportedItem {
   name: string;
@@ -18,9 +17,9 @@ interface UnsupportedGroup {
 const UNSUPPORTED_GROUPS: UnsupportedGroup[] = [
   {
     label: '지원하지 않는 대상',
-    items: UNSUPPORTED_TARGET_NAMES.map(name => ({ name })),
+    items: [{ name: '전과' }, { name: '편입' }, { name: '부전공' }, { name: '연계/융합전공' }],
     description:
-      '업로드가 실패하거나 결과가 실제 졸업요건과 다르게 표시될 수 있어요. 결과는 참고용으로 확인해 주세요. 지원 여부는 검토 중입니다.',
+      '결과가 실제 졸업요건과 다르게 표시될 수 있어요. 결과는 참고용으로 확인해 주세요. 지원 여부는 검토 중입니다.',
   },
   {
     label: '지원하지 않는 졸업요건',

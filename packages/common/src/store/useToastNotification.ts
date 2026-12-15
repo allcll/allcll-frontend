@@ -1,16 +1,15 @@
-import type { ReactNode } from 'react';
 import { create } from 'zustand';
 
 export interface IToastMessage {
   id: number;
-  message: ReactNode;
+  message: string;
   tag?: string;
 }
 
 interface IUseToastNotification {
   isActivated: boolean;
   messages: IToastMessage[];
-  addToast: (message: ReactNode, tag?: string) => void;
+  addToast: (message: string, tag?: string) => void;
   clearToast: (filter: number | string) => void;
 }
 
