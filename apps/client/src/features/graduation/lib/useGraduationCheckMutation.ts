@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { fetchOnAPI } from '@/shared/api/api';
+import { fetchOnAPI, throwApiError } from '@/shared/api/api';
 
 const checkGraduation = async (file: File) => {
   const formData = new FormData();
@@ -11,7 +11,7 @@ const checkGraduation = async (file: File) => {
   });
 
   if (!response.ok) {
-    throw new Error('Network response was not ok');
+    await throwApiError(response);
   }
 };
 
