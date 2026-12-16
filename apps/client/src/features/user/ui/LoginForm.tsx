@@ -86,7 +86,7 @@ function LoginForm({ onSuccess }: ILoginFormProps) {
         <div role="alert" className="mt-4 mb-6 empty:m-0">
           {errorView && (
             <Notice
-              tone={errorView.tone}
+              level={errorView.level}
               title={errorView.title}
               action={errorView.action}
               descriptionId={errorDescriptionId}
