@@ -6,6 +6,7 @@ import {
   Flex,
   Heading,
   IconButton,
+  Notice,
   SupportingText,
   TextField,
   TextLink,
@@ -17,7 +18,6 @@ import useLoginForm from '../lib/useLoginForm';
 import useLoginConfirm from '../lib/useLoginConfirm';
 import { useLogin } from '@/entities/user/model/useAuth';
 import LoginConfirmationDialog from './LoginConformDialog';
-import LoginErrorNotice from './LoginErrorNotice';
 import { type ILoginErrorView, toLoginErrorView } from '../lib/loginErrors.ts';
 
 interface ILoginFormProps {
@@ -84,7 +84,16 @@ function LoginForm({ onSuccess }: ILoginFormProps) {
 
         {/* 요소와 내용이 같이 생기면 스크린리더가 놓쳐서 빈 채로 자리를 지킵니다. 비어 있을 땐 여백을 없앱니다. */}
         <div role="alert" className="mt-4 mb-6 empty:m-0">
-          {errorView && <LoginErrorNotice view={errorView} descriptionId={errorDescriptionId} />}
+          {errorView && (
+            <Notice
+              level={errorView.level}
+              title={errorView.title}
+              action={errorView.action}
+              descriptionId={errorDescriptionId}
+            >
+              {errorView.description}
+            </Notice>
+          )}
         </div>
 
         <form onSubmit={submit(interceptSubmit)} className="flex flex-col gap-6">
@@ -119,11 +128,7 @@ function LoginForm({ onSuccess }: ILoginFormProps) {
 
           <Flex direction="column" gap={2}>
             <SupportingText className="break-keep">
-              ※ <span className="font-semibold text-primary-500">부전공, 전과생, 연계전공, 편입생</span>의 경우 과목
-              인정 기준에 따라 일부 결과가 실제 졸업요건과 다르게 표시될 수 있습니다. 결과는{' '}
-              <span className="font-semibold text-primary-500">참고용</span>으로 확인해 주세요.
-              <br />※ <span className="font-semibold text-primary-500">비밀번호는 즉시 폐기</span>하며, 저장되지
-              않습니다.
+              ※ <span className="font-semibold text-primary-500">비밀번호는 즉시 폐기</span>하며, 저장되지 않습니다.
               <br />※ ALLCLL 로그인 시{' '}
               <span className="font-semibold text-primary-500">학사정보시스템(세종대 포털)에서 로그아웃</span>됩니다.
             </SupportingText>
