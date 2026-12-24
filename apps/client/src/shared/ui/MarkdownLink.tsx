@@ -1,7 +1,7 @@
 import type { ComponentPropsWithoutRef, MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { isHttpHref, resolveInternalRoute } from '../../lib/route';
-import { useAppRoutes } from './AppRoutesContext';
+import { useAppRoutes } from '@/shared/config/appRoutesContext';
+import { isHttpHref, resolveInternalRoute } from '@/shared/lib/route';
 
 export interface IMarkdownLinkProps extends ComponentPropsWithoutRef<'a'> {
   onInternalNavigate?: () => void;

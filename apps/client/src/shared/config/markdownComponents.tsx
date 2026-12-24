@@ -1,5 +1,5 @@
 import { TextLink } from '@allcll/allcll-ui';
-import { MarkdownLink } from '@allcll/common';
+import MarkdownLink from '@/shared/ui/MarkdownLink';
 import { JSX } from 'react';
 
 const markdownComponents = {

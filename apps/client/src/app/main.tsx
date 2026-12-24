@@ -4,7 +4,7 @@ import { RouterProvider } from 'react-router-dom';
 import { QueryClientProvider } from '@tanstack/react-query';
 import ReactGA from 'react-ga4';
 import Clarity from '@microsoft/clarity';
-import { AppRoutesProvider } from '@allcll/common';
+import AppRoutesProvider from '@/shared/ui/AppRoutesProvider';
 import Sentry from '@/app/config/sentry.ts';
 import { createQueryClient } from '@/app/config/queryClient.ts';
 import router from '@/app/routing';

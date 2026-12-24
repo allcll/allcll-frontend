@@ -4,7 +4,8 @@ import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
 import { Badge, Flex, Heading } from '@allcll/allcll-ui';
 import { type Notice, getNoticeLabel } from '@/entities/notices/model/notice';
-import { formatDateLong, MarkdownLink } from '@allcll/common';
+import { formatDateLong } from '@allcll/common';
+import MarkdownLink from '@/shared/ui/MarkdownLink';
 
 interface NoticeDetailContentProps {
   notice: Notice;

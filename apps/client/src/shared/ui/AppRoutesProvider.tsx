@@ -1,7 +1,7 @@
 import { type ReactNode, useMemo } from 'react';
 import type { RouteObject } from 'react-router-dom';
-import { filterMatchableRoutes } from '../../lib/route';
-import { AppRoutesContext } from './AppRoutesContext';
+import { AppRoutesContext } from '@/shared/config/appRoutesContext';
+import { filterMatchableRoutes } from '@/shared/lib/route';
 
 interface IAppRoutesProviderProps {
   routes: RouteObject[];

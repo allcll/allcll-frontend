@@ -17,10 +17,6 @@ export * from './src/lib/semester/config';
 export * from './src/lib/date';
 export * from './src/lib/operationType';
 export * from './src/lib/filterLabel';
-export * from './src/lib/route';
-
-export { default as AppRoutesProvider } from './src/components/link/AppRoutesProvider';
-export { default as MarkdownLink } from './src/components/link/MarkdownLink';
 
 export { default as ProgressDoughnut } from './src/components/graduation/ProgressDoughnut';
 export { default as OverallSummaryCard } from './src/components/graduation/OverallSummaryCard';
