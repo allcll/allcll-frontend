@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
+import { MarkdownLink } from '@allcll/common';
 import {
   Label,
   Flex,
@@ -17,6 +18,10 @@ import {
 import ToolbarButton from '@/components/notices/ToolbarButton';
 
 type EditorTab = 'write' | 'preview';
+
+const markdownComponents: Components = {
+  a: MarkdownLink,
+};
 
 interface IMarkdownEditorProps {
   content: string;
@@ -180,7 +185,9 @@ function MarkdownEditor({ content, maxLength, onChange }: IMarkdownEditorProps) 
           <Tabs.Panel value="preview" className="min-h-[480px] px-5 py-4">
             {content.trim() ? (
               <div className="prose max-w-none">
-                <ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]}>{content}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]} components={markdownComponents}>
+                  {content}
+                </ReactMarkdown>
               </div>
             ) : (
               <p className="text-sm text-gray-400 italic">미리보기할 내용이 없습니다.</p>

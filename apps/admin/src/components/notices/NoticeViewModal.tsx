@@ -1,10 +1,11 @@
-import ReactMarkdown from 'react-markdown';
+import { useMemo } from 'react';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
 import { Button, Dialog, Flex, Heading } from '@allcll/allcll-ui';
 import OperationTypeBadge from '@/components/common/OperationTypeBadge';
 import type { Notice } from '@/hooks/server/useAdminNotices';
-import { formatDate } from '@allcll/common';
+import { formatDate, MarkdownLink } from '@allcll/common';
 
 interface INoticeViewModalProps {
   notice: Notice;
@@ -13,6 +14,13 @@ interface INoticeViewModalProps {
 }
 
 function NoticeViewModal({ notice, onClose, onEdit }: INoticeViewModalProps) {
+  const markdownComponents = useMemo<Components>(
+    () => ({
+      a: props => <MarkdownLink {...props} onInternalNavigate={onClose} />,
+    }),
+    [onClose],
+  );
+
   return (
     <Dialog title="공지사항" onClose={onClose}>
       <Dialog.Content className="sm:py-5">
@@ -28,7 +36,9 @@ function NoticeViewModal({ notice, onClose, onEdit }: INoticeViewModalProps) {
             </Flex>
           </Flex>
           <div className="prose max-w-none">
-            <ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]}>{notice.content}</ReactMarkdown>
+            <ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]} components={markdownComponents}>
+              {notice.content}
+            </ReactMarkdown>
           </div>
         </Flex>
       </Dialog.Content>

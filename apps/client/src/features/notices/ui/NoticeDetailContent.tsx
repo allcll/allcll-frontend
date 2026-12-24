@@ -1,12 +1,25 @@
-import ReactMarkdown from 'react-markdown';
+import { useMemo } from 'react';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
 import { Badge, Flex, Heading } from '@allcll/allcll-ui';
 import { type Notice, getNoticeLabel } from '@/entities/notices/model/notice';
-import { formatDateLong } from '@allcll/common';
+import { formatDateLong, MarkdownLink } from '@allcll/common';
 
-function NoticeDetailContent({ notice }: Readonly<{ notice: Notice }>) {
+interface NoticeDetailContentProps {
+  notice: Notice;
+  onNavigate?: () => void;
+}
+
+function NoticeDetailContent({ notice, onNavigate }: Readonly<NoticeDetailContentProps>) {
   const date = formatDateLong(notice.createdAt);
+
+  const markdownComponents = useMemo<Components>(
+    () => ({
+      a: props => <MarkdownLink {...props} onInternalNavigate={onNavigate} />,
+    }),
+    [onNavigate],
+  );
 
   return (
     <Flex direction="column" gap={4}>
@@ -20,7 +33,9 @@ function NoticeDetailContent({ notice }: Readonly<{ notice: Notice }>) {
         </Flex>
       </Flex>
       <div className="prose prose-sm max-w-none">
-        <ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]}>{notice.content}</ReactMarkdown>
+        <ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]} components={markdownComponents}>
+          {notice.content}
+        </ReactMarkdown>
       </div>
     </Flex>
   );

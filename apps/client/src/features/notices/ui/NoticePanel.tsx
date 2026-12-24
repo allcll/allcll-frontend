@@ -21,6 +21,11 @@ function NoticePanel({ notices, isMobile = false, isRead, onRead, onClose }: Rea
     setSelectedNotice(notice);
   };
 
+  const handleNavigate = () => {
+    setSelectedNotice(null);
+    onClose();
+  };
+
   if (isMobile && selectedNotice) {
     return (
       <Flex direction="column" className="h-full">
@@ -47,7 +52,7 @@ function NoticePanel({ notices, isMobile = false, isRead, onRead, onClose }: Rea
         </Flex>
 
         <div className="flex-1 overflow-y-auto px-5 py-4">
-          <NoticeDetailContent notice={selectedNotice} />
+          <NoticeDetailContent notice={selectedNotice} onNavigate={handleNavigate} />
         </div>
       </Flex>
     );
@@ -77,7 +82,13 @@ function NoticePanel({ notices, isMobile = false, isRead, onRead, onClose }: Rea
         )}
       </div>
 
-      {selectedNotice && <NoticeDetailModal notice={selectedNotice} onClose={() => setSelectedNotice(null)} />}
+      {selectedNotice && (
+        <NoticeDetailModal
+          notice={selectedNotice}
+          onClose={() => setSelectedNotice(null)}
+          onNavigate={handleNavigate}
+        />
+      )}
     </Flex>
   );
 }
