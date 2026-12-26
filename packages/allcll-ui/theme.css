@@ -29,6 +29,28 @@
   --allcll-success-muted: var(--color-green-100);
   --allcll-warning-subtle: var(--color-yellow-50);
   --allcll-warning-muted: var(--color-yellow-100);
+
+  --allcll-primary-50: #eff6ff;
+  --allcll-primary-100: #dbeafe;
+  --allcll-primary-200: #bfdbfe;
+  --allcll-primary-300: #93c5fd;
+  --allcll-primary-400: #60a5fa;
+  --allcll-primary-500: #3b82f6;
+  --allcll-primary-600: #2563eb;
+  --allcll-primary-700: #1d4ed8;
+  --allcll-primary-800: #1e40af;
+  --allcll-primary-900: #1e3a8a;
+
+  --allcll-danger-50: #fef2f2;
+  --allcll-danger-100: #fee2e2;
+  --allcll-danger-200: #fecaca;
+  --allcll-danger-300: #fca5a5;
+  --allcll-danger-400: #f87171;
+  --allcll-danger-500: #ef4444;
+  --allcll-danger-600: #dc2626;
+  --allcll-danger-700: #b91c1c;
+  --allcll-danger-800: #991b1b;
+  --allcll-danger-900: #7f1d1d;
 }
 
 .dark {
@@ -58,6 +80,28 @@
   --allcll-success-muted: color-mix(in srgb, var(--color-green-500) 25%, var(--allcll-surface));
   --allcll-warning-subtle: color-mix(in srgb, var(--color-yellow-500) 15%, var(--allcll-surface));
   --allcll-warning-muted: color-mix(in srgb, var(--color-yellow-500) 25%, var(--allcll-surface));
+
+  --allcll-primary-50: #e3e8ef;
+  --allcll-primary-100: #d1ddec;
+  --allcll-primary-200: #b7cde9;
+  --allcll-primary-300: #91b8e4;
+  --allcll-primary-400: #6399dc;
+  --allcll-primary-500: #4279d3;
+  --allcll-primary-600: #2c5dc5;
+  --allcll-primary-700: #214ab3;
+  --allcll-primary-800: #1d3a8f;
+  --allcll-primary-900: #1c3270;
+
+  --allcll-danger-50: #efe6e6;
+  --allcll-danger-100: #edd6d6;
+  --allcll-danger-200: #eac1c0;
+  --allcll-danger-300: #e49f9e;
+  --allcll-danger-400: #db7170;
+  --allcll-danger-500: #d04d49;
+  --allcll-danger-600: #bd3731;
+  --allcll-danger-700: #9d2a24;
+  --allcll-danger-800: #80221f;
+  --allcll-danger-900: #691f1d;
 }
 
 @theme inline {
@@ -85,6 +129,28 @@
   --color-success-muted: var(--allcll-success-muted);
   --color-warning-subtle: var(--allcll-warning-subtle);
   --color-warning-muted: var(--allcll-warning-muted);
+
+  --color-primary: var(--allcll-primary-500);
+  --color-primary-50: var(--allcll-primary-50);
+  --color-primary-100: var(--allcll-primary-100);
+  --color-primary-200: var(--allcll-primary-200);
+  --color-primary-300: var(--allcll-primary-300);
+  --color-primary-400: var(--allcll-primary-400);
+  --color-primary-500: var(--allcll-primary-500);
+  --color-primary-600: var(--allcll-primary-600);
+  --color-primary-700: var(--allcll-primary-700);
+  --color-primary-800: var(--allcll-primary-800);
+  --color-primary-900: var(--allcll-primary-900);
+  --color-danger-50: var(--allcll-danger-50);
+  --color-danger-100: var(--allcll-danger-100);
+  --color-danger-200: var(--allcll-danger-200);
+  --color-danger-300: var(--allcll-danger-300);
+  --color-danger-400: var(--allcll-danger-400);
+  --color-danger-500: var(--allcll-danger-500);
+  --color-danger-600: var(--allcll-danger-600);
+  --color-danger-700: var(--allcll-danger-700);
+  --color-danger-800: var(--allcll-danger-800);
+  --color-danger-900: var(--allcll-danger-900);
 }
 
 /* 다크 모드 배경에 묻히지 않게 기존 그림자보다 진하게 설정 */
