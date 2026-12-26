@@ -1,0 +1,163 @@
+/* .light 영역은 다크 모드에서도 라이트 모드로 유지 */
+@custom-variant dark (&:where(.dark, .dark *):not(:where(.light, .light *)));
+
+:root,
+.light {
+  color-scheme: light;
+
+  --allcll-background: var(--color-gray-50);
+  --allcll-surface: var(--color-white);
+  --allcll-surface-subtle: var(--color-gray-50);
+  --allcll-surface-muted: var(--color-gray-100);
+  --allcll-surface-strong: var(--color-gray-200);
+
+  --allcll-fg: #202123;
+  --allcll-fg-secondary: var(--color-gray-700);
+  --allcll-fg-muted: var(--color-gray-500);
+  --allcll-fg-subtle: var(--color-gray-400);
+  --allcll-fg-disabled: var(--color-gray-300);
+
+  --allcll-line-subtle: var(--color-gray-100);
+  --allcll-line: var(--color-gray-200);
+  --allcll-line-strong: var(--color-gray-300);
+
+  --allcll-primary-subtle: #eff6ff;
+  --allcll-primary-muted: #dbeafe;
+  --allcll-danger-subtle: #fef2f2;
+  --allcll-danger-muted: #fee2e2;
+  --allcll-success-subtle: var(--color-green-50);
+  --allcll-success-muted: var(--color-green-100);
+  --allcll-warning-subtle: var(--color-yellow-50);
+  --allcll-warning-muted: var(--color-yellow-100);
+
+  --allcll-primary-50: #eff6ff;
+  --allcll-primary-100: #dbeafe;
+  --allcll-primary-200: #bfdbfe;
+  --allcll-primary-300: #93c5fd;
+  --allcll-primary-400: #60a5fa;
+  --allcll-primary-500: #3b82f6;
+  --allcll-primary-600: #2563eb;
+  --allcll-primary-700: #1d4ed8;
+  --allcll-primary-800: #1e40af;
+  --allcll-primary-900: #1e3a8a;
+
+  --allcll-danger-50: #fef2f2;
+  --allcll-danger-100: #fee2e2;
+  --allcll-danger-200: #fecaca;
+  --allcll-danger-300: #fca5a5;
+  --allcll-danger-400: #f87171;
+  --allcll-danger-500: #ef4444;
+  --allcll-danger-600: #dc2626;
+  --allcll-danger-700: #b91c1c;
+  --allcll-danger-800: #991b1b;
+  --allcll-danger-900: #7f1d1d;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --allcll-background: #111318;
+  --allcll-surface: #181b21;
+  --allcll-surface-subtle: #20232a;
+  --allcll-surface-muted: #282c34;
+  --allcll-surface-strong: #30353e;
+
+  --allcll-fg: #f6f8fb;
+  --allcll-fg-secondary: #c5c9cf;
+  --allcll-fg-muted: #828893;
+  --allcll-fg-subtle: #767d88;
+  --allcll-fg-disabled: #50565f;
+
+  --allcll-line-subtle: #282c34;
+  --allcll-line: #30353e;
+  --allcll-line-strong: #393e48;
+
+  --allcll-primary-subtle: color-mix(in srgb, #3b82f6 15%, var(--allcll-surface));
+  --allcll-primary-muted: color-mix(in srgb, #3b82f6 25%, var(--allcll-surface));
+  --allcll-danger-subtle: color-mix(in srgb, #ef4444 15%, var(--allcll-surface));
+  --allcll-danger-muted: color-mix(in srgb, #ef4444 25%, var(--allcll-surface));
+  --allcll-success-subtle: color-mix(in srgb, var(--color-green-500) 15%, var(--allcll-surface));
+  --allcll-success-muted: color-mix(in srgb, var(--color-green-500) 25%, var(--allcll-surface));
+  --allcll-warning-subtle: color-mix(in srgb, var(--color-yellow-500) 15%, var(--allcll-surface));
+  --allcll-warning-muted: color-mix(in srgb, var(--color-yellow-500) 25%, var(--allcll-surface));
+
+  --allcll-primary-50: #e3e8ef;
+  --allcll-primary-100: #d1ddec;
+  --allcll-primary-200: #b7cde9;
+  --allcll-primary-300: #91b8e4;
+  --allcll-primary-400: #6399dc;
+  --allcll-primary-500: #4279d3;
+  --allcll-primary-600: #2c5dc5;
+  --allcll-primary-700: #214ab3;
+  --allcll-primary-800: #1d3a8f;
+  --allcll-primary-900: #1c3270;
+
+  --allcll-danger-50: #efe6e6;
+  --allcll-danger-100: #edd6d6;
+  --allcll-danger-200: #eac1c0;
+  --allcll-danger-300: #e49f9e;
+  --allcll-danger-400: #db7170;
+  --allcll-danger-500: #d04d49;
+  --allcll-danger-600: #bd3731;
+  --allcll-danger-700: #9d2a24;
+  --allcll-danger-800: #80221f;
+  --allcll-danger-900: #691f1d;
+}
+
+@theme inline {
+  --color-background: var(--allcll-background);
+  --color-surface: var(--allcll-surface);
+  --color-surface-subtle: var(--allcll-surface-subtle);
+  --color-surface-muted: var(--allcll-surface-muted);
+  --color-surface-strong: var(--allcll-surface-strong);
+
+  --color-fg: var(--allcll-fg);
+  --color-fg-secondary: var(--allcll-fg-secondary);
+  --color-fg-muted: var(--allcll-fg-muted);
+  --color-fg-subtle: var(--allcll-fg-subtle);
+  --color-fg-disabled: var(--allcll-fg-disabled);
+
+  --color-line-subtle: var(--allcll-line-subtle);
+  --color-line: var(--allcll-line);
+  --color-line-strong: var(--allcll-line-strong);
+
+  --color-primary-subtle: var(--allcll-primary-subtle);
+  --color-primary-muted: var(--allcll-primary-muted);
+  --color-danger-subtle: var(--allcll-danger-subtle);
+  --color-danger-muted: var(--allcll-danger-muted);
+  --color-success-subtle: var(--allcll-success-subtle);
+  --color-success-muted: var(--allcll-success-muted);
+  --color-warning-subtle: var(--allcll-warning-subtle);
+  --color-warning-muted: var(--allcll-warning-muted);
+
+  --color-primary: var(--allcll-primary-500);
+  --color-primary-50: var(--allcll-primary-50);
+  --color-primary-100: var(--allcll-primary-100);
+  --color-primary-200: var(--allcll-primary-200);
+  --color-primary-300: var(--allcll-primary-300);
+  --color-primary-400: var(--allcll-primary-400);
+  --color-primary-500: var(--allcll-primary-500);
+  --color-primary-600: var(--allcll-primary-600);
+  --color-primary-700: var(--allcll-primary-700);
+  --color-primary-800: var(--allcll-primary-800);
+  --color-primary-900: var(--allcll-primary-900);
+  --color-danger-50: var(--allcll-danger-50);
+  --color-danger-100: var(--allcll-danger-100);
+  --color-danger-200: var(--allcll-danger-200);
+  --color-danger-300: var(--allcll-danger-300);
+  --color-danger-400: var(--allcll-danger-400);
+  --color-danger-500: var(--allcll-danger-500);
+  --color-danger-600: var(--allcll-danger-600);
+  --color-danger-700: var(--allcll-danger-700);
+  --color-danger-800: var(--allcll-danger-800);
+  --color-danger-900: var(--allcll-danger-900);
+}
+
+/* 다크 모드 배경에 묻히지 않게 기존 그림자보다 진하게 설정 */
+@layer components {
+  :where(.dark .shadow-xs, .dark .shadow-sm, .dark .shadow-md, .dark .shadow-lg, .dark .shadow-xl):not(
+    :where(.light *)
+  ) {
+    --tw-shadow-color: rgb(0 0 0 / 0.6);
+  }
+}
