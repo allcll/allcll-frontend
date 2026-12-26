@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Flex, Heading, IconButton, ChevronLeftIcon, CloseIcon, EmptyState } from '@allcll/allcll-ui';
 import { type Notice } from '@/entities/notices/model/notice';
 import NoticeCard from './NoticeCard';
@@ -15,6 +16,17 @@ interface NoticePanelProps {
 
 function NoticePanel({ notices, isMobile = false, isRead, onRead, onClose }: Readonly<NoticePanelProps>) {
   const [selectedNotice, setSelectedNotice] = useState<Notice | null>(null);
+  const { key } = useLocation();
+  const initialLocationKey = useRef(key);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (key !== initialLocationKey.current) {
+      setSelectedNotice(null);
+      onCloseRef.current();
+    }
+  }, [key]);
 
   const handleCardClick = (notice: Notice) => {
     onRead(notice);
