@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { Meta, ColorPalette, ColorItem } from '@storybook/addon-docs/blocks';
-import { colors } from '../colors';
+import { colors, darkColors } from '../colors';
 import { Z_INDEX } from '../zIndex';
 import { useThemeMode } from '../.storybook/useThemeMode';
 import { InfoIcon } from './icons';
@@ -126,6 +126,19 @@ export const RoleColorPalette = () => {
       </Fragment>
     ))}
   </div>
+  );
+};
+
+export const PaletteColors = () => {
+  const mode = useThemeMode();
+  const darkSuffix = mode === 'compare' ? ' (다크)' : '';
+  return (
+    <ColorPalette>
+      {mode !== 'dark' && <ColorItem title="primary" subtitle="주요 동작, 선택 상태" colors={shades(colors.primary)} />}
+      {mode !== 'light' && <ColorItem title={'primary' + darkSuffix} subtitle="주요 동작, 선택 상태" colors={darkColors.primary} />}
+      {mode !== 'dark' && <ColorItem title="danger" subtitle="오류, 삭제" colors={colors.danger} />}
+      {mode !== 'light' && <ColorItem title={'danger' + darkSuffix} subtitle="오류, 삭제" colors={darkColors.danger} />}
+    </ColorPalette>
   );
 };
 
@@ -259,12 +272,9 @@ import { Button, Pagination, CheckmarkIcon } from '@allcll/allcll-ui';
 
 ### 팔레트
 
-`primary`, `danger`는 `colors.ts`에서 정의한 커스텀 색상이고, 이외의 색상은 Tailwind 기본 팔레트를 사용합니다. 팔레트 색은 다크 모드에서도 같은 값을 사용합니다.
+`primary`, `danger`는 `theme.css`, `colors.ts`에서 정의한 커스텀 색상입니다. 다크 모드에서는 어두운 배경에서 튀지 않도록 밝기와 채도를 낮춘 값으로 바뀝니다. 이외의 색상은 Tailwind 기본 팔레트를 사용하고, 다크 모드에서도 같은 값을 사용합니다.
 
-<ColorPalette>
-  <ColorItem title="primary" subtitle="주요 동작, 선택 상태" colors={shades(colors.primary)} />
-  <ColorItem title="danger" subtitle="오류, 삭제" colors={colors.danger} />
-</ColorPalette>
+<PaletteColors />
 
 ## 컴포넌트
 
