@@ -197,7 +197,7 @@ body {
 }
 
 .bg-gradient-animation {
-  background: linear-gradient(270deg, #ef4444, #3b82f6, #ef4444);
+  background: linear-gradient(270deg, var(--allcll-danger-500), var(--allcll-primary-500), var(--allcll-danger-500));
   background-size: 600% 600%;
   animation: gradientBlink 3s ease infinite;
   color: #ffffff;
