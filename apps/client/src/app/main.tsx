@@ -45,7 +45,7 @@ function loadApp() {
       <QueryClientProvider client={queryClient}>
         {/*<DndProvider backend={HTML5Backend}>*/}
 
-        <AppRoutesProvider routes={router.routes} baseUrl={import.meta.env.BASE_URL}>
+        <AppRoutesProvider routes={router.routes}>
           <RouterProvider router={router} />
         </AppRoutesProvider>
 

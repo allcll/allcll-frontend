@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
@@ -7,20 +6,12 @@ import { type Notice, getNoticeLabel } from '@/entities/notices/model/notice';
 import { formatDateLong } from '@allcll/common';
 import MarkdownLink from '@/shared/ui/MarkdownLink';
 
-interface NoticeDetailContentProps {
-  notice: Notice;
-  onNavigate?: () => void;
-}
+const markdownComponents: Components = {
+  a: MarkdownLink,
+};
 
-function NoticeDetailContent({ notice, onNavigate }: Readonly<NoticeDetailContentProps>) {
+function NoticeDetailContent({ notice }: Readonly<{ notice: Notice }>) {
   const date = formatDateLong(notice.createdAt);
-
-  const markdownComponents = useMemo<Components>(
-    () => ({
-      a: props => <MarkdownLink {...props} onInternalNavigate={onNavigate} />,
-    }),
-    [onNavigate],
-  );
 
   return (
     <Flex direction="column" gap={4}>

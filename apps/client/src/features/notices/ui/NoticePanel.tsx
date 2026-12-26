@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Flex, Heading, IconButton, ChevronLeftIcon, CloseIcon, EmptyState } from '@allcll/allcll-ui';
 import { type Notice } from '@/entities/notices/model/notice';
 import NoticeCard from './NoticeCard';
@@ -15,15 +16,21 @@ interface NoticePanelProps {
 
 function NoticePanel({ notices, isMobile = false, isRead, onRead, onClose }: Readonly<NoticePanelProps>) {
   const [selectedNotice, setSelectedNotice] = useState<Notice | null>(null);
+  const { key } = useLocation();
+  const initialLocationKey = useRef(key);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (key !== initialLocationKey.current) {
+      setSelectedNotice(null);
+      onCloseRef.current();
+    }
+  }, [key]);
 
   const handleCardClick = (notice: Notice) => {
     onRead(notice);
     setSelectedNotice(notice);
-  };
-
-  const handleNavigate = () => {
-    setSelectedNotice(null);
-    onClose();
   };
 
   if (isMobile && selectedNotice) {
@@ -52,7 +59,7 @@ function NoticePanel({ notices, isMobile = false, isRead, onRead, onClose }: Rea
         </Flex>
 
         <div className="flex-1 overflow-y-auto px-5 py-4">
-          <NoticeDetailContent notice={selectedNotice} onNavigate={handleNavigate} />
+          <NoticeDetailContent notice={selectedNotice} />
         </div>
       </Flex>
     );
@@ -82,13 +89,7 @@ function NoticePanel({ notices, isMobile = false, isRead, onRead, onClose }: Rea
         )}
       </div>
 
-      {selectedNotice && (
-        <NoticeDetailModal
-          notice={selectedNotice}
-          onClose={() => setSelectedNotice(null)}
-          onNavigate={handleNavigate}
-        />
-      )}
+      {selectedNotice && <NoticeDetailModal notice={selectedNotice} onClose={() => setSelectedNotice(null)} />}
     </Flex>
   );
 }
