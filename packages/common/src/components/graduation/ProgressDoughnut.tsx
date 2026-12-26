@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { Doughnut } from 'react-chartjs-2';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js/auto';
-import { colors } from '@allcll/allcll-ui';
 import { useChartColors } from '../../lib/chartColors';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
@@ -42,7 +41,7 @@ function ProgressDoughnut({
     datasets: [
       {
         data: [earnedForChart, remaining],
-        backgroundColor: [colors.primary[500], chartColors.track],
+        backgroundColor: [chartColors.primary, chartColors.track],
         borderWidth: 0,
       },
     ],

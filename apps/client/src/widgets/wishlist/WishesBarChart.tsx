@@ -15,23 +15,23 @@ interface IWishesBarChartProps {
   wishesInfo: IWishesInfo;
 }
 
-// 학년별 관심도 (막대 그래프)
-const gradeData = {
-  labels: ['4학년', '3학년', '2학년', '1학년'],
-  datasets: [
-    {
-      data: [50, 40, 25, 20],
-      backgroundColor: '#60a5fa',
-    },
-  ],
-};
-
 function WishesBarChart({ wishesInfo }: IWishesBarChartProps) {
   const { data: wishes } = useDetailWishes(wishesInfo);
   const data = wishes ?? InitWishes;
   const isWishesAvailable = wishes && 'totalCount' in wishes;
   const chartRef = useRef<HTMLDivElement>(null);
   const chartColors = useChartColors(chartRef);
+
+  // 학년별 관심도 (막대 그래프)
+  const gradeData = {
+    labels: ['4학년', '3학년', '2학년', '1학년'],
+    datasets: [
+      {
+        data: [50, 40, 25, 20],
+        backgroundColor: chartColors.primaryLight,
+      },
+    ],
+  };
 
   return (
     <>
