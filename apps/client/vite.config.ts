@@ -15,6 +15,7 @@ export default ({ mode }: ConfigEnv) => {
 
   const isProduction = mode === 'production';
   const base = env.VITE_BASE ?? '/';
+  const siteOrigin = env.VITE_SITE_ORIGIN ?? 'https://allcll.kr';
 
   return defineConfig({
     base,
@@ -22,7 +23,7 @@ export default ({ mode }: ConfigEnv) => {
       react(),
       tsconfigPaths(),
       tailwindcss(),
-      ogPagesPlugin('https://allcll.kr'),
+      ogPagesPlugin(siteOrigin),
       visualizer({ open: true, filename: './dist/report.html' }),
       sentryVitePlugin({
         org: 'allcll-ly',
