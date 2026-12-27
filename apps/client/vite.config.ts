@@ -22,7 +22,7 @@ export default ({ mode }: ConfigEnv) => {
       react(),
       tsconfigPaths(),
       tailwindcss(),
-      ogPagesPlugin(),
+      ogPagesPlugin('https://allcll.kr'),
       visualizer({ open: true, filename: './dist/report.html' }),
       sentryVitePlugin({
         org: 'allcll-ly',

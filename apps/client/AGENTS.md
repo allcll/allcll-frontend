@@ -60,6 +60,7 @@ ESLint가 검사하는 규칙은 하나입니다. 아래 레이어에서 위 레
 - **UI와 아이콘**: 새로 만들기 전에 `@allcll/allcll-ui`에 있는지 봅니다. 아이콘도 여기서 가져오고 `lucide-react`를 직접 쓰지 않습니다.
 - **수강신청 연습 화면**: 세종대 수강신청 시스템 모양을 흉내 내는 `src/widgets/simulation/modal/`, `src/widgets/simulation/table/`, `src/widgets/simulation/SimulationSearchForm.tsx`는 `@allcll/sejong-ui`를 씁니다. 이 파일들도 버튼과 다이얼로그는 `@allcll/allcll-ui`와 섞어 쓰니, 같은 폴더의 기존 코드를 따릅니다.
 - **바텀시트**: `src/shared/ui/bottomsheet/BottomSheet.tsx`를 씁니다. `@allcll/allcll-ui`의 BottomSheet에 뒤로가기로 닫기와 닫히는 동안 마지막 내용 유지를 더한 래퍼입니다. 조건부 렌더링으로 감싸지 말고 `isOpen`으로 열고 닫아야 닫힘 애니메이션이 보입니다.
+- **페이지 제목과 링크 미리보기(OG)**: 문구는 `src/shared/config/pageMeta.ts` 하나에서 고칩니다. 빌드할 때 `plugins/ogPagesPlugin.ts`가 이 값으로 OG 태그를 넣으므로 `index.html`에는 쓰지 않습니다. 페이지를 추가할 때는 `public/og/`에 항목 이름과 같은 PNG도 넣습니다. 없으면 메인 이미지가 나옵니다.
 
 ## 고친 뒤 확인
 

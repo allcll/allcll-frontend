@@ -3,7 +3,6 @@ import LivePinnedCourses from '@/widgets/live/pin/ui/LivePinnedCourses';
 import PreSeat from '@/widgets/live/preSeat/ui/PreSeatComponent';
 import PinSearchSideBar from '@/widgets/live/pin/ui/PinSearchSideBar';
 import { Flex, Grid, TextLink } from '@allcll/allcll-ui';
-import { Helmet } from 'react-helmet';
 import PinSearchBottomSheet from '@/widgets/live/pin/ui/PinSearchBottomSheet';
 import RealtimeTable from '@/widgets/live/board/ui/RealtimeTable';
 import useAlarmModalStore from '@/features/live/pin/model/useAlarmModalStore';
@@ -11,6 +10,7 @@ import usePreSeatGate from '@/entities/seat/model/usePreSeatGate';
 import usePreRealSeats from '@/entities/seat/api/usePreRealSeats';
 import PageContainer from '@/shared/ui/PageContainer';
 import PageHeader from '@/shared/ui/PageHeader';
+import PageHelmet from '@/shared/ui/PageHelmet';
 
 function Live() {
   const isSearchOpen = useAlarmModalStore(state => state.isSearchOpen);
@@ -21,10 +21,7 @@ function Live() {
 
   return (
     <>
-      <Helmet>
-        <title>ALLCLL | 실시간 수강 여석</title>
-        <meta name="description" content="실시간 수강 여석 현황을 확인하고, 원하는 강의를 즐겨찾기 해보세요!" />
-      </Helmet>
+      <PageHelmet page="live" />
 
       <Flex className="overflow-x-clip min-h-screen">
         <PageContainer>
