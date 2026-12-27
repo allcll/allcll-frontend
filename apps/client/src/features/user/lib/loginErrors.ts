@@ -1,6 +1,6 @@
 import { ApiError } from '@/shared/lib/errors.ts';
 
-export type LoginErrorTone = 'error' | 'neutral';
+export type LoginErrorLevel = 'info' | 'error';
 
 /** 포털에 나가야만 풀리는 경우에만 붙입니다. */
 export interface ILoginErrorAction {
@@ -9,7 +9,7 @@ export interface ILoginErrorAction {
 }
 
 export interface ILoginErrorView {
-  tone: LoginErrorTone;
+  level: LoginErrorLevel;
   title: string;
   description: string;
   action?: ILoginErrorAction;
@@ -31,7 +31,7 @@ const INQUIRY_ACTION: ILoginErrorAction = { label: '문의하기', href: 'https:
  * 세 코드가 같은 화면을 씁니다.
  */
 const PORTAL_UNAVAILABLE_VIEW: ILoginErrorView = {
-  tone: 'neutral',
+  level: 'info',
   title: '세종대 포털 응답 없음',
   description: '현재 세종대 포털에서 응답을 받아올 수 없습니다. 잠시 후 다시 시도해주세요.',
 };
@@ -39,24 +39,24 @@ const PORTAL_UNAVAILABLE_VIEW: ILoginErrorView = {
 /** 백엔드 에러 코드별로 로그인 화면에 보여줄 내용입니다. */
 const LOGIN_ERROR_VIEWS: Record<string, ILoginErrorView> = {
   SEJONG_LOGIN_FAIL: {
-    tone: 'error',
+    level: 'error',
     title: '학번 또는 비밀번호 오류',
     description: '세종대 포털에서 로그인이 되는지 먼저 확인해보세요.',
   },
   SEJONG_PRIVACY_CONSENT_REQUIRED: {
-    tone: 'error',
+    level: 'error',
     title: '개인정보 수집 동의 필요',
     description: '세종대 포털에서 개인정보 수집 동의 후 다시 시도해주세요.',
     action: PORTAL_ACTION,
   },
   SEJONG_PASSWORD_CHANGE_REQUIRED: {
-    tone: 'error',
+    level: 'error',
     title: '비밀번호 변경 필요',
     description: '세종대 포털에서 비밀번호 변경 후 다시 시도해주세요.',
     action: PORTAL_ACTION,
   },
   SEJONG_ACCOUNT_LOCKED: {
-    tone: 'error',
+    level: 'error',
     title: '계정 상태 확인 필요',
     description: '계정 상태가 올바른지 포털에서 확인 후 다시 시도해주세요.',
     action: PORTAL_ACTION,
@@ -65,7 +65,7 @@ const LOGIN_ERROR_VIEWS: Record<string, ILoginErrorView> = {
   USER_INFO_FETCH_IO_ERROR: PORTAL_UNAVAILABLE_VIEW,
   USER_INFO_FETCH_FAIL: PORTAL_UNAVAILABLE_VIEW,
   DEPARTMENT_NOT_FOUND: {
-    tone: 'error',
+    level: 'error',
     title: '학과 정보 미등록',
     description: '학과 정보가 등록되어 있지 않습니다. 문의를 남겨주시면 확인 후 등록해드리겠습니다.',
     action: INQUIRY_ACTION,
@@ -73,13 +73,13 @@ const LOGIN_ERROR_VIEWS: Record<string, ILoginErrorView> = {
 };
 
 const FALLBACK_VIEW: ILoginErrorView = {
-  tone: 'error',
+  level: 'error',
   title: '로그인 실패',
   description: '잠시 후 다시 시도해주세요.',
 };
 
 const NETWORK_VIEW: ILoginErrorView = {
-  tone: 'neutral',
+  level: 'info',
   title: '네트워크 연결 없음',
   description: '연결 상태를 확인한 뒤 다시 시도해주세요.',
 };
