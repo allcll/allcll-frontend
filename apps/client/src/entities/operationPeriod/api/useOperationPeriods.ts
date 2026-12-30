@@ -22,5 +22,7 @@ export function useOperationPeriods() {
     staleTime: 5 * 60 * 1000,
     // 자정에 조회 날짜가 바뀌어 새로 받는 동안 이전 응답을 유지합니다. 비어 있으면 화면이 잠깐 '일정 없음'으로 바뀝니다.
     placeholderData: keepPreviousData,
+    // 조회에 실패하면 페이지를 그냥 여는데, 재시도하는 동안에는 로딩 화면이 떠 있으므로 한 번만 다시 시도합니다.
+    retry: 1,
   });
 }

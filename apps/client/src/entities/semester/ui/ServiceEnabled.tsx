@@ -16,11 +16,7 @@ function ServiceEnabled({ serviceId, children }: IServiceEnabled) {
   }
 
   if (status === 'loading') {
-    return (
-      <div className="flex-1">
-        <LoadingState title="페이지를 불러오는 중입니다." className="py-24" />
-      </div>
-    );
+    return <LoadingState title="페이지를 불러오는 중입니다." className="flex-1" />;
   }
 
   if (status === 'closed' && semester) return <ServiceClosed data={semester} />;
