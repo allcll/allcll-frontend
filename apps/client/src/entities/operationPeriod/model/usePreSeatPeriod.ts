@@ -13,10 +13,7 @@ export function usePreSeatPeriod(): IOperationPeriodDetail | undefined {
   return data?.operationPeriodDetailResponses?.find(period => period.operationType === 'PRESEAT');
 }
 
-/**
- * 현재 시각이 preseat(전체학년 여석) 열림 구간인지 판단합니다.
- * 전체 학년 여석 기간 안이면서 신청 시간(수강신청·수강정정 날 10~17시)이 아닐 때 열립니다.
- */
+/** 전체 학년 여석 기간 안이면서 신청 시간(수강신청·수강정정 날 10~17시)이 아닐 때 열립니다. */
 export function useIsPreSeatOpen(): boolean {
   const preSeatPeriod = usePreSeatPeriod();
   const schedule = useCourseSchedule();

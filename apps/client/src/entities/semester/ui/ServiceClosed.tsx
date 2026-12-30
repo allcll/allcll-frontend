@@ -1,12 +1,9 @@
 import { Link } from 'react-router-dom';
 import { Button, Card, Flex, Heading, SupportingText, TextLink } from '@allcll/allcll-ui';
+import { COURSE_SCHEDULE_TYPE_LABEL } from '@allcll/common';
 
 import type { ServiceSemester } from '@/entities/semester/api/semester.ts';
-import {
-  formatSchedulePeriod,
-  getCurrentSchedule,
-  getScheduleName,
-} from '@/entities/operationPeriod/model/courseSchedule';
+import { formatSchedulePeriod, getCurrentSchedule } from '@/entities/operationPeriod/model/courseSchedule';
 import { useCourseSchedule } from '@/entities/operationPeriod/model/useCourseSchedule';
 
 interface IServiceClosed {
@@ -44,7 +41,7 @@ function ServiceClosed({ data }: IServiceClosed) {
               {currentSchedule ? (
                 <>
                   <SupportingText>
-                    {data.semesterValue}학기 {getScheduleName(currentSchedule.kind)}
+                    {data.semesterValue}학기 {COURSE_SCHEDULE_TYPE_LABEL[currentSchedule.type]}
                   </SupportingText>
                   <SupportingText>{formatSchedulePeriod(currentSchedule.period)}</SupportingText>
                 </>

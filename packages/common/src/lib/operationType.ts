@@ -24,7 +24,6 @@ export const COURSE_SCHEDULE_TYPE_LABEL = {
 export type CourseScheduleType = keyof typeof COURSE_SCHEDULE_TYPE_LABEL;
 export const COURSE_SCHEDULE_TYPES = Object.keys(COURSE_SCHEDULE_TYPE_LABEL) as CourseScheduleType[];
 
-/** 운영 기간 API 가 다루는 모든 기간 종류입니다. */
 export type PeriodType = OperationType | CourseScheduleType;
 
 export const PERIOD_TYPE_LABEL: Record<PeriodType, string> = {

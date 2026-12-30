@@ -7,10 +7,8 @@ import useWishesPreSeats from '@/entities/subjectAggregate/model/useWishesPreSea
 
 import useSearchRank from '@/features/filtering/lib/useSearchRank.ts';
 import useFilteringSubjects from '@/features/filtering/lib/useFilteringSubjects.ts';
-import { SESSION_CLOSE_TIME, SESSION_OPEN_TIME } from '@allcll/common';
-import { getNextSessionDay } from '@/entities/operationPeriod/model/courseSchedule';
+import { getNextSessionDay, getNextSessionNotice } from '@/entities/operationPeriod/model/courseSchedule';
 import { useCourseSchedule } from '@/entities/operationPeriod/model/useCourseSchedule';
-import { formatMonthDayWithDay } from '@/shared/lib/time.ts';
 
 import { Card, Flex, Heading, SupportingText } from '@allcll/allcll-ui';
 import PreseatSubjectTable from './PreseatSubjectTable.tsx';
@@ -34,7 +32,6 @@ export interface ISubjectSearch {
 
 function PreSeatComponent() {
   const filters = useAlarmSearchStore(state => state.filters);
-  // 다음 신청 날 10시에 실시간 여석이 다시 열립니다.
   const schedule = useCourseSchedule();
   const nextSessionDay = getNextSessionDay(schedule);
 
@@ -48,8 +45,7 @@ function PreSeatComponent() {
           {nextSessionDay && (
             <>
               <br />
-              실시간 여석은 {formatMonthDayWithDay(nextSessionDay)} {SESSION_OPEN_TIME}~{SESSION_CLOSE_TIME}에 확인할 수
-              있습니다.
+              {getNextSessionNotice(nextSessionDay)}
             </>
           )}
         </SupportingText>

@@ -18,18 +18,11 @@ import { SSEType } from '@/features/live/common/api/useSSEManager.ts';
 import NetworkError from '../../_errors/ui/NetworkError.tsx';
 import ZeroListError from '../../_errors/ui/ZeroListError.tsx';
 import PreSeatWillAvailable from '../../_errors/ui/PreSeatWillAvailable.tsx';
-import OutOfSessionTime from '../../_errors/ui/OutOfSessionTime.tsx';
+import OutOfSessionTime from '@/widgets/live/_errors/ui/OutOfSessionTime';
 import SystemChecking from '../../_errors/ui/SystemChecking';
 import { useLiveTableStore } from '../model/useLiveTableColumnStore.ts';
 import useServiceSemester from '@/entities/semester/model/useServiceSemester.ts';
-import {
-  getNextSessionDay,
-  getScheduleName,
-  isSessionTime,
-  type ICourseSchedule,
-} from '@/entities/operationPeriod/model/courseSchedule';
-import { useCourseSchedule } from '@/entities/operationPeriod/model/useCourseSchedule';
-import { useScheduleClock } from '@/entities/operationPeriod/model/useScheduleClock';
+import { useLiveSession } from '@/entities/operationPeriod/model/useLiveSession';
 
 interface IRealtimeTable {
   title: string;
@@ -91,13 +84,7 @@ function SubjectBody({ tableTitles }: Readonly<{ tableTitles: HeadTitle<SseSubje
   const isFinishLive = data && 'service' in data && data.service && !data.service.withinPeriod ? data.service : null;
   const sseState = useSSEState(state => state.sseState);
 
-  const schedule = useCourseSchedule();
-  const now = useScheduleClock();
-  // 학교 일정을 입력한 학기에만 신청 시간 밖을 안내합니다. 입력하지 않았으면 예전처럼 표를 그대로 보여줍니다.
-  const hasSchedule = !!(schedule.registration || schedule.change);
-  const isOutOfSession = hasSchedule && !isSessionTime(schedule, now);
-  const nextSessionDay = getNextSessionDay(schedule, now);
-  const lastScheduleName = getLastScheduleName(schedule);
+  const { status: sessionStatus, nextSessionDay } = useLiveSession();
 
   if (MAINTENANCE) {
     return (
@@ -109,14 +96,14 @@ function SubjectBody({ tableTitles }: Readonly<{ tableTitles: HeadTitle<SseSubje
     );
   }
 
-  if (isOutOfSession) {
+  if (sessionStatus === 'waiting' || sessionStatus === 'finished') {
     return (
       <tr>
         <td colSpan={HeadTitles.length} className="text-center">
-          {nextSessionDay ? (
-            <OutOfSessionTime nextSessionDay={nextSessionDay} />
+          {sessionStatus === 'finished' ? (
+            <PreSeatWillAvailable />
           ) : (
-            <PreSeatWillAvailable scheduleName={lastScheduleName} />
+            <OutOfSessionTime nextSessionDay={nextSessionDay} />
           )}
         </td>
       </tr>
@@ -141,7 +128,7 @@ function SubjectBody({ tableTitles }: Readonly<{ tableTitles: HeadTitle<SseSubje
     return (
       <tr>
         <td colSpan={HeadTitles.length} className="text-center">
-          <PreSeatWillAvailable scheduleName={lastScheduleName} />
+          <PreSeatWillAvailable />
         </td>
       </tr>
     );
@@ -166,14 +153,6 @@ function SubjectBody({ tableTitles }: Readonly<{ tableTitles: HeadTitle<SseSubje
       ))}
     </TransitionGroup>
   );
-}
-
-/**
- * 학기의 마지막 학교 일정 이름입니다.
- * 수강신청만 입력한 계절학기는 수강신청이고, 그 밖에는 수강정정입니다(일정을 입력하지 않은 학기 포함).
- */
-function getLastScheduleName(schedule: ICourseSchedule) {
-  return getScheduleName(schedule.registration && !schedule.change ? 'registration' : 'change');
 }
 
 function SubjectRow({ subject, HeadTitles }: Readonly<{ subject: SseSubject; HeadTitles: HeadTitle<SseSubject>[] }>) {

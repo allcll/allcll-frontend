@@ -1,11 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Button, SupportingText } from '@allcll/allcll-ui';
-import { CURRENT_SEMESTER } from '@allcll/common';
-import {
-  formatSchedulePeriod,
-  getCurrentSchedule,
-  getScheduleName,
-} from '@/entities/operationPeriod/model/courseSchedule';
+import { COURSE_SCHEDULE_TYPE_LABEL, CURRENT_SEMESTER } from '@allcll/common';
+import { formatSchedulePeriod, getCurrentSchedule } from '@/entities/operationPeriod/model/courseSchedule';
 import { useCourseSchedule } from '@/entities/operationPeriod/model/useCourseSchedule';
 import { useIsPreSeatOpen } from '@/entities/operationPeriod/model/usePreSeatPeriod';
 import useServiceSemester from '@/entities/semester/model/useServiceSemester';
@@ -15,10 +11,8 @@ import logoNameUrl from '@/assets/logo/logo-name-summer.svg';
 
 function MainBanner() {
   const { data } = useServiceSemester();
-  // 수강신청이 끝나면 수강정정을, 둘 다 끝났거나 일정을 입력하지 않았으면 일정 줄을 숨깁니다.
   const schedule = useCourseSchedule();
   const currentSchedule = getCurrentSchedule(schedule);
-  // 버튼 이름은 /live 에서 지금 보게 될 표를 따릅니다.
   const isPreSeatOpen = useIsPreSeatOpen();
 
   return (
@@ -32,8 +26,8 @@ function MainBanner() {
             <div className="flex flex-row gap-2 items-center">
               <Image src="/calendar.png" alt="" className="w-10 h-10" />
               <span className="italic text-xs text-stone-500 ">
-                {data?.semesterValue ?? CURRENT_SEMESTER.semesterValue}학기 {getScheduleName(currentSchedule.kind)} 기간{' '}
-                <br />
+                {data?.semesterValue ?? CURRENT_SEMESTER.semesterValue}학기{' '}
+                {COURSE_SCHEDULE_TYPE_LABEL[currentSchedule.type]} 기간 <br />
                 {formatSchedulePeriod(currentSchedule.period)}
               </span>
             </div>

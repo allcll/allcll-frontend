@@ -75,11 +75,25 @@ export function getTodayKST(date = new Date()): string {
   return getShiftedKST(date).toISOString().split('T')[0];
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export const getDatePart = (dateTime: string) => dateTime.split('T')[0];
+
+/** 그 날(YYYY-MM-DD)의 그 시각(HH:mm)을 기기 타임존과 무관하게 KST 로 읽습니다. */
+export const getKSTDateTime = (day: string, time: string) => new Date(`${day}T${time}:00+09:00`);
+
+export const getNextDay = (day: string) =>
+  new Date(new Date(`${day}T00:00:00Z`).getTime() + DAY_MS).toISOString().split('T')[0];
+
 const DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
+const WEEKEND_DAY_NAMES = ['토', '일'];
+
+export const isWeekend = (day: string) =>
+  WEEKEND_DAY_NAMES.includes(DAY_NAMES[new Date(`${day}T00:00:00Z`).getUTCDay()]);
 
 /** 'YYYY-MM-DD' 또는 'YYYY-MM-DDTHH:mm:ss' 를 '8월 14일(금)' 형태로 바꿉니다. */
 export function formatMonthDayWithDay(dateString: string): string {
-  const [year, month, day] = dateString.split('T')[0].split('-').map(Number);
+  const [year, month, day] = getDatePart(dateString).split('-').map(Number);
   const dayName = DAY_NAMES[new Date(year, month - 1, day).getDay()];
 
   return `${month}월 ${day}일(${dayName})`;
