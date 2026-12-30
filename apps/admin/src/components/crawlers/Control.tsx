@@ -1,13 +1,12 @@
 import { useState } from 'react';
-import { SEAT_UTILS_OPTIONS, SeatUtilsType, useCheckCrawlerSeat } from '@/hooks/server/crawlers/useSeatCrawlers';
+import { SEAT_UTILS_OPTIONS, SeatUtilsType } from '@/hooks/server/crawlers/useSeatCrawlers';
 import { useCheckSseScheduler } from '@/hooks/server/sse/useSeatScheduler';
 
 import { useAdminActions } from '@/hooks/useAdminActions';
 import ControlRow from './ControlRow';
 import { useCheckAdminSession } from '@/hooks/server/session/useAdminSession';
 import { Card, Chip, Flex } from '@allcll/allcll-ui';
-import { isSeasonSemester } from '@allcll/common';
-import { useSemester } from '@/hooks/server/service/useSemester';
+import { useSeatCrawler } from '@/hooks/useSeatCrawler';
 import SectionHeader from '../common/SectionHeader';
 
 function Control() {
@@ -15,24 +14,11 @@ function Control() {
   const [seatGrade, setSeatGrade] = useState<SeatUtilsType>('TOTAL');
 
   const { data: isActiveSession } = useCheckAdminSession();
-  const { data: seatStatus } = useCheckCrawlerSeat();
   const { data: isActiveSse } = useCheckSseScheduler();
-  const { data: semester } = useSemester();
-
-  const isSeatActive = seatStatus?.isActive ?? false;
-  // 계절학기에는 전체 과목, 정규학기에는 교양 과목 여석을 크롤링합니다.
-  const isSeason = semester ? isSeasonSemester(semester.semesterCode) : false;
-  // 현재 학기를 불러오기 전에는 계절·일반 중 어느 크롤링을 시작할지 알 수 없어 켜지 못하게 합니다. 끄기는 막지 않습니다.
-  const isSeatToggleLocked = !semester && !isSeatActive;
+  const seatCrawler = useSeatCrawler(seatGrade);
 
   const toggleSession = () =>
     isActiveSession?.some(session => session.isActive) ? serviceActions.session.stop() : serviceActions.session.start();
-
-  const toggleSeat = () => {
-    if (isSeatActive) return serviceActions.seat.stop();
-    if (isSeason) return serviceActions.seat.startSeason(seatGrade);
-    return serviceActions.seat.start(seatGrade);
-  };
 
   const toggleSse = () => (isActiveSse ? serviceActions.sse.stop() : serviceActions.sse.start());
 
@@ -49,19 +35,24 @@ function Control() {
 
         <div className="space-y-3">
           <ControlRow
-            label={isSeason ? '계절 여석 크롤링' : '일반 여석 크롤링'}
-            checked={isSeatActive}
-            onToggle={toggleSeat}
-            disabled={isSeatToggleLocked}
+            label={seatCrawler.label}
+            checked={seatCrawler.isActive}
+            onToggle={seatCrawler.toggle}
+            disabled={seatCrawler.isStartBlocked}
           />
+          {seatCrawler.isSemesterError && (
+            <p className="text-sm text-danger-500">
+              현재 학기를 불러오지 못해 여석 크롤링을 켤 수 없습니다. 새로고침 후 다시 시도해주세요.
+            </p>
+          )}
           {/* 실행 중 학년 변경은 진행 중인 크롤링에 반영되지 않으므로 비활성화 */}
-          <Flex wrap gap={2} className={isSeatActive ? 'opacity-50 pointer-events-none' : ''}>
+          <Flex wrap gap={2} className={seatCrawler.isActive ? 'opacity-50 pointer-events-none' : ''}>
             {SEAT_UTILS_OPTIONS.map(({ value, label }) => (
               <Chip
                 key={value}
                 label={label}
                 selected={seatGrade === value}
-                disabled={isSeatActive}
+                disabled={seatCrawler.isActive}
                 onClick={() => setSeatGrade(value)}
               />
             ))}

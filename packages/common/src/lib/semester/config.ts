@@ -60,5 +60,8 @@ export const CURRENT_SEMESTER = SEMESTERS[0];
 export const SESSION_OPEN_TIME = '10:00';
 export const SESSION_CLOSE_TIME = '17:00';
 
-/** 학기 코드(SUMMER_26, WINTER_26 등)로 여름·겨울 계절학기인지 판단합니다. */
-export const isSeasonSemester = (semesterCode: string) => /^(SUMMER|WINTER)_/.test(semesterCode);
+export type SemesterKind = 'season' | 'regular';
+
+/** 서버가 계절학기 여부를 따로 내려주지 않아 학기 코드 앞부분으로 구분합니다. */
+export const getSemesterKind = (semesterCode: string): SemesterKind =>
+  /^(SUMMER|WINTER)_/.test(semesterCode) ? 'season' : 'regular';
