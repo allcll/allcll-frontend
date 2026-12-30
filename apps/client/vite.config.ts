@@ -15,7 +15,7 @@ export default ({ mode }: ConfigEnv) => {
 
   const isProduction = mode === 'production';
   const base = env.VITE_BASE ?? '/';
-  const siteOrigin = env.VITE_SITE_ORIGIN ?? 'https://allcll.kr';
+  const siteOrigin = env.VITE_SITE_ORIGIN || 'https://allcll.kr';
 
   return defineConfig({
     base,
