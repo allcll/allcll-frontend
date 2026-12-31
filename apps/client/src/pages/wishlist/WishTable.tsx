@@ -1,5 +1,4 @@
 import { useDeferredValue } from 'react';
-import { Helmet } from 'react-helmet';
 import WishlistTable from '@/widgets/wishlist/WishlistTable.tsx';
 import WishFilter from '@/widgets/filtering/ui/WishFilter';
 import GotoLive from '@/widgets/wishlist/GotoLive.tsx';
@@ -13,14 +12,12 @@ import ScrollToTopButton from '@/shared/ui/ScrollTopButton.tsx';
 import { Card, Flex } from '@allcll/allcll-ui';
 import PageContainer from '@/shared/ui/PageContainer';
 import PageHeader from '@/shared/ui/PageHeader';
+import PageHelmet from '@/shared/ui/PageHelmet';
 
 function WishTable() {
   return (
     <>
-      <Helmet>
-        <title>ALLCLL | 관심과목 분석</title>
-        <meta name="description" content="세종대학교 관심과목의 실제 데이터를 분석해보세요." />
-      </Helmet>
+      <PageHelmet page="wishes" />
 
       <PageContainer>
         <PageHeader

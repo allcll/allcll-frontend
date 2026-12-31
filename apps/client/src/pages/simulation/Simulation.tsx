@@ -1,7 +1,6 @@
 import { Heading } from '@allcll/allcll-ui';
 import { alert, useToastNotification } from '@allcll/common';
 import { useEffect } from 'react';
-import { Helmet } from 'react-helmet';
 import SejongUI from '@allcll/sejong-ui';
 import CaptchaInput from '@/widgets/simulation/modal/CaptchaInput.tsx';
 import SimulationModal from '@/widgets/simulation/modal/SimulationModal.tsx';
@@ -26,6 +25,7 @@ import {
 import useServiceSemester from '@/entities/semester/model/useServiceSemester';
 import { RECENT_SEMESTERS } from '@/entities/semester/api/semester';
 import { parseCredit } from '@/shared/lib/parser.ts';
+import PageHelmet from '@/shared/ui/PageHelmet';
 
 function Simulation() {
   const openModal = useSimulationModalStore(state => state.openModal);
@@ -81,10 +81,7 @@ function Simulation() {
 
   return (
     <>
-      <Helmet>
-        <title>ALLCLL | 올클연습 - 세종대 수강신청 연습</title>
-        <meta name="description" content="세종대학교 수강신청 연습을 통해 원하는 강의를 미리 신청해보세요!" />
-      </Helmet>
+      <PageHelmet page="simulation" />
 
       <RenderModal />
       <div className="flex justify-between gap-5">

@@ -1,4 +1,5 @@
-import { Button, Card, Flex, Heading, SupportingText } from '@allcll/allcll-ui';
+import { Button, Card, Flex, Heading, Notice, SupportingText } from '@allcll/allcll-ui';
+import UnsupportedMajorNotice from '@/shared/ui/UnsupportedMajorNotice';
 import FileDropZone from './FileDropZone';
 import { JolupStepsProps } from '@/features/graduation/model/types.ts';
 
@@ -22,6 +23,10 @@ function FileUpload({ nextStep, file, onFileSelected }: FileUploadProps) {
           <SupportingText>졸업 요건을 확인하기 위해 성적표 파일을 업로드해주세요.</SupportingText>
           <p className="text-xs text-gray-400">※ 업로드한 엑셀 파일은 서버에 별도로 저장되지 않습니다.</p>
         </Flex>
+
+        <Notice title="지원하지 않는 항목 안내">
+          <UnsupportedMajorNotice />
+        </Notice>
 
         <FileDropZone
           onFileSelect={onFileSelected}

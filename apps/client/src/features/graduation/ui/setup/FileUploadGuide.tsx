@@ -1,9 +1,8 @@
 import { Card, Heading, Flex, WarningIcon, TextLink } from '@allcll/allcll-ui';
 import { NavLink } from 'react-router-dom';
-
 const FileUploadGuide = () => {
   return (
-    <Card variant="outlined" className="w-full mx-auto p-8 mt-2">
+    <Card variant="outlined" className="w-full mx-auto p-8">
       <Flex direction="column" gap={3}>
         <Flex align="center" gap={2}>
           <WarningIcon className="w-5 h-5 text-gray-300" />

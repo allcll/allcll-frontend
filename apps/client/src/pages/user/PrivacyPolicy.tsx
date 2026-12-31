@@ -1,12 +1,12 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Helmet } from 'react-helmet';
 import markdownComponents from '@/shared/config/markdownComponents';
 import usePrivacyPolicy from '@/entities/privacyPolicy/model/usePrivacyPolicy';
 import PrivacyLabelGrid from '@/widgets/user/ui/PrivacyLabelGrid';
 import { Card, LoadingState } from '@allcll/allcll-ui';
 import PageContainer from '@/shared/ui/PageContainer';
 import PageHeader from '@/shared/ui/PageHeader';
+import PageHelmet from '@/shared/ui/PageHelmet';
 
 function PrivacyPolicy() {
   const { data: markdown, isLoading } = usePrivacyPolicy();
@@ -16,10 +16,7 @@ function PrivacyPolicy() {
 
   return (
     <>
-      <Helmet>
-        <title>ALLCLL | 개인정보 처리방침</title>
-        <meta name="description" content="ALLCLL 개인정보 처리방침" />
-      </Helmet>
+      <PageHelmet page="privacy-policy" />
       <PageContainer>
         <PageHeader
           title="ALLCLL 개인정보 처리방침"

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { Flex, Banner, Button, Heading, LoadingState, Tabs, TextLink } from '@allcll/allcll-ui';
+import { Flex, Banner, Button, Heading, LoadingState, Notice, Tabs, TextLink } from '@allcll/allcll-ui';
 import {
   CategoryEarnedCoursesModal,
   CategoryProgressCard,
@@ -42,6 +42,7 @@ import CertificationEditModal from '@/features/graduation/ui/dashboard/Certifica
 import { useUpdateEnglishCertMutation } from '@/features/graduation/lib/useUpdateEnglishCertMutation';
 import PageContainer from '@/shared/ui/PageContainer';
 import PageHeader from '@/shared/ui/PageHeader';
+import UnsupportedMajorNotice from '@/shared/ui/UnsupportedMajorNotice';
 
 function GraduationDashboardPage() {
   const isMobile = useMobile();
@@ -267,6 +268,10 @@ function GraduationDashboardPage() {
           <OverallSummaryCard user={user} checkData={graduationData} />
 
           <EarnedCoursesSection courses={courses} />
+
+          <Notice title="지원하지 않는 항목 안내">
+            <UnsupportedMajorNotice />
+          </Notice>
 
           <Flex justify="between" align="center">
             <div></div>
