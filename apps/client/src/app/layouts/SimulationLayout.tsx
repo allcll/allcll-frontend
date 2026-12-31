@@ -8,12 +8,15 @@ import ServiceEnabled from '@/entities/semester/ui/ServiceEnabled.tsx';
 import { ASIDE_MENU, SimulationTabList } from '@/features/simulation/lib/routing.ts';
 import SejongUI from '@allcll/sejong-ui';
 import FeedbackFab from '@/features/feedback/ui/FeedbackFab';
+import PageHelmet from '@/shared/ui/PageHelmet';
 
 function SimulationLayout() {
   useGlobalEffect();
 
   return (
     <>
+      <PageHelmet page="simulation" />
+
       <ToastNotification />
       <GlobalConfirmDialog />
       <Header />
