@@ -1,4 +1,3 @@
-import { Helmet } from 'react-helmet';
 import { Outlet } from 'react-router-dom';
 import Header from '@/widgets/header/ui/Header.tsx';
 import BannerNotification from '@/features/notification/ui/BannerNotification.tsx';
@@ -6,6 +5,7 @@ import AlarmDisconnectBanner from '@/features/notification/ui/AlarmDisconnectBan
 import Footer from '@/shared/ui/Footer.tsx';
 import useGlobalEffect from '@/app/lib/useGlobalEffect.ts';
 import FeedbackFab from '@/features/feedback/ui/FeedbackFab';
+import PageHelmet from '@/shared/ui/PageHelmet';
 import { GlobalConfirmDialog, ToastNotification } from '@allcll/common';
 
 function MainLayout() {
@@ -13,9 +13,7 @@ function MainLayout() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <Helmet>
-        <title>올클(ALLCLL) | 세종대 수강신청 도우미</title>
-      </Helmet>
+      <PageHelmet page="main" />
 
       <ToastNotification />
       <GlobalConfirmDialog />

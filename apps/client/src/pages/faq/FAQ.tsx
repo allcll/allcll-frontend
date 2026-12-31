@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import remarkGfm from 'remark-gfm';
-import { Helmet } from 'react-helmet';
 import { useLocation } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import useFaq from '@/entities/faq/model/useFaq.ts';
@@ -8,6 +7,7 @@ import { Accordion, Chip, EmptyState, Flex, LoadingState } from '@allcll/allcll-
 import markdownComponents from '@/shared/config/markdownComponents.tsx';
 import PageContainer from '@/shared/ui/PageContainer';
 import PageHeader from '@/shared/ui/PageHeader';
+import PageHelmet from '@/shared/ui/PageHelmet';
 
 const Tags = {
   all: '일반',
@@ -43,10 +43,7 @@ function FAQ() {
 
   return (
     <>
-      <Helmet>
-        <title>ALLCLL | 자주 묻는 질문</title>
-        <meta name="description" content="자주 묻는 질문과 답변을 확인해보세요." />
-      </Helmet>
+      <PageHelmet page="faq" />
 
       <PageContainer>
         <PageHeader title="자주 묻는 질문" description="ALLCLL을 이용하면서 자주 묻는 질문과 답변을 모았어요." />
