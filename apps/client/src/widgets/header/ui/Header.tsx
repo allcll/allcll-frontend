@@ -1,13 +1,13 @@
 import { useCallback, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import logoCiUrl from '@/assets/logo/ci-summer.svg';
-import logoNameUrl from '@/assets/logo/logo-name-summer.svg';
+import { getSeasonLogo } from '@/shared/lib/seasonLogo';
 import { MenuIcon, IconButton, Badge, Container } from '@allcll/allcll-ui';
 import NoticeBell from '@/features/notices/ui/NoticeBell';
 import MobileMenu from '@/shared/ui/MobileMenu';
 import { HeaderContents, ButtonContents } from '@/shared/config/navigation.tsx';
 
 function Header() {
+  const { logoCiUrl, logoNameUrl } = getSeasonLogo();
   const [isOpen, setIsOpen] = useState(false);
 
   const openMenu = () => setIsOpen(true);

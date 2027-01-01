@@ -5,12 +5,13 @@ import { formatSchedulePeriod, useCourseSchedule } from '@/entities/operationPer
 import useServiceSemester from '@/entities/semester/model/useServiceSemester';
 import Section from '@/widgets/home/ui/Section.tsx';
 import Image from '@/shared/ui/Image.tsx';
-import logoNameUrl from '@/assets/logo/logo-name-summer.svg';
+import { getSeasonLogo } from '@/shared/lib/seasonLogo';
 
 function MainBanner() {
   const { data } = useServiceSemester();
   const schedule = useCourseSchedule();
   const registrationPeriod = schedule && formatSchedulePeriod(schedule.registration);
+  const { logoNameUrl } = getSeasonLogo();
 
   return (
     <div className="relative overflow-hidden">

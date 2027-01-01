@@ -1,8 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import { HeaderContents } from '@/shared/config/navigation.tsx';
 import { LogoGithubIcon, LogoInstagramIcon, LogoKakaoTalkIcon, Heading, Container } from '@allcll/allcll-ui';
-import logoCiUrl from '@/assets/logo/ci-summer.svg';
-import logoNameUrl from '@/assets/logo/logo-name-summer.svg';
+import { getSeasonLogo } from '@/shared/lib/seasonLogo';
 
 interface IFooterItem {
   title: string;
@@ -40,6 +39,8 @@ const OuterLinks = [
 ];
 
 function Footer() {
+  const { logoCiUrl, logoNameUrl } = getSeasonLogo();
+
   return (
     <footer className="bg-white border-t border-gray-200 text-center text-sm text-gray-500">
       <Container className="py-12 grid md:grid-cols-3 gap-6 text-center md:text-left">
