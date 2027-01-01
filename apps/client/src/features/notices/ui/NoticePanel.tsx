@@ -19,10 +19,14 @@ function NoticePanel({ notices, isMobile = false, isRead, onRead, onClose }: Rea
   const { key } = useLocation();
   const initialLocationKey = useRef(key);
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (key !== initialLocationKey.current) {
+      initialLocationKey.current = key;
       setSelectedNotice(null);
       onCloseRef.current();
     }

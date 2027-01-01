@@ -14,11 +14,14 @@ export function filterMatchableRoutes(routes: RouteObject[]): RouteObject[] {
   return routes.flatMap(route => {
     if (route.path === '*') return [];
     if (!route.index && route.children) {
+      const children = filterMatchableRoutes(route.children);
+      if (route.children.length > 0 && children.length === 0) return [];
+
       return [
         {
           path: route.path,
           caseSensitive: route.caseSensitive,
-          children: filterMatchableRoutes(route.children),
+          children,
         },
       ];
     }
@@ -51,10 +54,12 @@ export function resolveLink(
   }
 
   const base = baseUrl.replace(/\/+$/, '');
-  const pathname =
-    base && (targetUrl.pathname === base || targetUrl.pathname.startsWith(`${base}/`))
-      ? targetUrl.pathname.slice(base.length) || '/'
-      : targetUrl.pathname;
+  const isWithinBase = !base || targetUrl.pathname === base || targetUrl.pathname.startsWith(`${base}/`);
+  if (!isWithinBase) {
+    return { internalTo: null, isExternalHttp: true };
+  }
+
+  const pathname = base ? targetUrl.pathname.slice(base.length) || '/' : targetUrl.pathname;
 
   if (matchRoutes(routes, pathname)) {
     return { internalTo: `${pathname}${targetUrl.search}${targetUrl.hash}`, isExternalHttp: false };

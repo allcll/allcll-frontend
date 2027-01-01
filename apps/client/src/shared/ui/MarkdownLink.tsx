@@ -1,13 +1,14 @@
 import type { ComponentPropsWithoutRef } from 'react';
+import type { ExtraProps } from 'react-markdown';
 import { Link } from 'react-router-dom';
 import { resolveLink, useAppRoutes } from '@/shared/lib/appRoutes';
 
-function MarkdownLink({ href, target, rel, children, ...rest }: Readonly<ComponentPropsWithoutRef<'a'>>) {
+function MarkdownLink({ href, target, rel, children, ...rest }: Readonly<ComponentPropsWithoutRef<'a'> & ExtraProps>) {
   const routes = useAppRoutes();
   const { internalTo, isExternalHttp } = resolveLink(href, routes);
 
   const anchorProps = { ...rest };
-  delete (anchorProps as Record<string, unknown>).node;
+  delete anchorProps.node;
 
   if (internalTo && target !== '_blank') {
     return (
