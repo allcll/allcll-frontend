@@ -1,16 +1,13 @@
 import { useState } from 'react';
-import { Helmet } from 'react-helmet';
 import { Flex, LoadingState } from '@allcll/allcll-ui';
+import PageHelmet from '@/shared/ui/PageHelmet';
 
 function CustomerService() {
   const [isLoaded, setIsLoaded] = useState(false);
 
   return (
     <>
-      <Helmet>
-        <title>ALLCLL | 오류 및 제안</title>
-        <meta name="description" content="서비스 이용 중 발생한 오류를 제보하거나, 건의사항을 남겨주세요." />
-      </Helmet>
+      <PageHelmet page="survey" />
 
       <Flex justify="center" align="center" direction="column" className="h-screen w-full pt-4 bg-primary-100">
         <iframe

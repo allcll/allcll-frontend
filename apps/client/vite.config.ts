@@ -5,6 +5,7 @@ import basicSsl from '@vitejs/plugin-basic-ssl';
 import tsconfigPaths from 'vite-tsconfig-paths';
 import { visualizer } from 'rollup-plugin-visualizer';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
+import { ogPagesPlugin } from './plugins/ogPagesPlugin';
 
 // https://vite.dev/config/
 export default ({ mode }: ConfigEnv) => {
@@ -14,6 +15,7 @@ export default ({ mode }: ConfigEnv) => {
 
   const isProduction = mode === 'production';
   const base = env.VITE_BASE ?? '/';
+  const siteOrigin = env.VITE_SITE_ORIGIN || 'https://allcll.kr';
 
   return defineConfig({
     base,
@@ -21,6 +23,7 @@ export default ({ mode }: ConfigEnv) => {
       react(),
       tsconfigPaths(),
       tailwindcss(),
+      ogPagesPlugin(siteOrigin),
       visualizer({ open: true, filename: './dist/report.html' }),
       sentryVitePlugin({
         org: 'allcll-ly',

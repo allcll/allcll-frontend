@@ -3,6 +3,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { graduationQueryKeys, useGraduationCheck } from '@/entities/graduation/model/useGraduation';
 import { useGraduationCheckMutation } from './useGraduationCheckMutation';
 import { useToastNotification } from '@allcll/common';
+import { useJolupStore } from '../model/useJolupStore';
+import { isDepartmentNotFoundError, uploadErrorMessage, uploadErrorStep } from './uploadErrorMessage';
 
 type Phase = 'uploading' | 'fetching' | 'done';
 
@@ -13,6 +15,8 @@ function useUploading(nextStep: () => void, prevStep: () => void, file: File | n
   const { data, isError } = useGraduationCheck(phase === 'fetching');
   const [uploadStarted, setUploadStarted] = useState(false);
   const addToast = useToastNotification(state => state.addToast);
+  const setStep = useJolupStore(state => state.setStep);
+  const setIsDepartmentNotFound = useJolupStore(state => state.setIsDepartmentNotFound);
 
   // 파일 업로드 시작
   useEffect(() => {
@@ -26,12 +30,21 @@ function useUploading(nextStep: () => void, prevStep: () => void, file: File | n
         queryClient.removeQueries({ queryKey: graduationQueryKeys.courses() });
         setPhase('fetching');
       },
-      onError: () => {
-        addToast('파일 업로드에 실패했습니다. 다시 시도해주세요.', 'file-upload-error');
+      onError: error => {
+        addToast(uploadErrorMessage(error), 'file-upload-error');
+
+        // 학과 정보 단계에서 주전공 선택 UI가 보이도록 로그인 흐름과 같은 플래그를 켭니다.
+        if (isDepartmentNotFoundError(error)) setIsDepartmentNotFound(true);
+
+        const step = uploadErrorStep(error);
+        if (step) {
+          setStep(step);
+          return;
+        }
         prevStep();
       },
     });
-  }, [file, uploadStarted, uploadFile, queryClient, addToast, prevStep]);
+  }, [file, uploadStarted, uploadFile, queryClient, addToast, prevStep, setStep, setIsDepartmentNotFound]);
 
   // data가 도착하면 done으로 전환 후 결과 페이지로 이동
   useEffect(() => {
