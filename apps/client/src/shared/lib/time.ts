@@ -75,6 +75,28 @@ export function getTodayKST(): string {
   return getShiftedNowKST().toISOString().split('T')[0];
 }
 
+export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
+
+const SEASON_BY_MONTH: Season[] = [
+  'winter',
+  'winter',
+  'spring',
+  'spring',
+  'spring',
+  'summer',
+  'summer',
+  'summer',
+  'autumn',
+  'autumn',
+  'autumn',
+  'winter',
+];
+
+/** 기기 타임존과 무관한 KST 기준 오늘의 계절 (3~5월 봄, 6~8월 여름, 9~11월 가을, 12~2월 겨울) */
+export function getSeasonKST(): Season {
+  return SEASON_BY_MONTH[getShiftedNowKST().getUTCMonth()];
+}
+
 const DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
 
 /** 'YYYY-MM-DD' 또는 'YYYY-MM-DDTHH:mm:ss' 를 '8월 14일(금)' 형태로 바꿉니다. */
