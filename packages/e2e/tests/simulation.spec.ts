@@ -16,7 +16,7 @@ async function startSimulation(page: Page) {
   await page.goto(targetUrl + '/simulation', { waitUntil: 'networkidle' });
   await page.waitForLoadState('domcontentloaded', { timeout: 10000 });
 
-  await waitForClick(page.getByRole('button', { name: '튜토리얼 건너뛰기' }));
+  await waitForClick(page.getByRole('button', { name: '건너뛰기' }));
   await waitForClick(page.getByRole('button', { name: '시작하기' }));
   await waitForClick(page.getByRole('button', { name: '검색' }));
 }
@@ -24,6 +24,10 @@ async function startSimulation(page: Page) {
 async function fillCaptchaAndConfirm(page: Page, code: string) {
   await waitForClick(page.getByRole('textbox', { name: '코드를 입력하세요' }));
   await page.getByRole('textbox', { name: '코드를 입력하세요' }).fill(code);
+
+  //캡차 코드가 생성될 때까지 대기
+  await page.waitForTimeout(300);
+
   await waitForClick(page.getByRole('button', { name: '코드입력' }));
   await waitForClick(page.getByRole('button', { name: '확인' }));
 }
