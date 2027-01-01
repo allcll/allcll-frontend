@@ -6,12 +6,14 @@ import useServiceSemester from '@/entities/semester/model/useServiceSemester';
 import Section from '@/widgets/home/ui/Section.tsx';
 import Image from '@/shared/ui/Image.tsx';
 import { getSeasonLogo } from '@/shared/lib/seasonLogo';
+import { getSeasonBanner, SEASON_BANNER_SIZE } from '../lib/seasonBanner';
 
 function MainBanner() {
   const { data } = useServiceSemester();
   const schedule = useCourseSchedule();
   const registrationPeriod = schedule && formatSchedulePeriod(schedule.registration);
   const { logoNameUrl } = getSeasonLogo();
+  const seasonBanner = getSeasonBanner();
 
   return (
     <div className="relative overflow-hidden">
@@ -53,12 +55,15 @@ function MainBanner() {
             </Button>
           </div>
         </div>
-        <Image
-          src="/summer-banner-min.png"
+        <img
+          src={seasonBanner.src}
+          srcSet={seasonBanner.srcSet}
+          width={SEASON_BANNER_SIZE.width}
+          height={SEASON_BANNER_SIZE.height}
           fetchPriority="high"
           alt=""
           aria-hidden="true"
-          className="hidden md:block self-end shrink-0 w-[320px] lg:w-[370px]"
+          className="hidden md:block self-end shrink-0 w-48 lg:w-56"
         />
       </Section>
     </div>
