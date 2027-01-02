@@ -2,8 +2,7 @@ import { useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { CSSTransition } from 'react-transition-group';
-import logoCiUrl from '@/assets/logo/ci-summer.svg';
-import logoNameUrl from '@/assets/logo/logo-name-summer.svg';
+import { getSeasonLogo } from '@/shared/lib/seasonLogo';
 import { CloseIcon, Flex, IconButton, Badge } from '@allcll/allcll-ui';
 import { useBodyScrollLock } from '../lib/useBodyScrollLock';
 import { HeaderContents, ButtonContents } from '@/shared/config/navigation.tsx';
@@ -15,6 +14,7 @@ interface MobileMenuProps {
 
 function MobileMenu({ isOpen, onClose }: Readonly<MobileMenuProps>) {
   const navigate = useNavigate();
+  const { logoCiUrl, logoNameUrl } = getSeasonLogo();
 
   const menuRef = useRef<HTMLElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
