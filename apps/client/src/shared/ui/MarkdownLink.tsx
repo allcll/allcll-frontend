@@ -3,7 +3,9 @@ import type { ExtraProps } from 'react-markdown';
 import { Link } from 'react-router-dom';
 import { resolveLink, useAppRoutes } from '@/shared/lib/appRoutes';
 
-function MarkdownLink({ href, target, rel, children, ...rest }: Readonly<ComponentPropsWithoutRef<'a'> & ExtraProps>) {
+interface IMarkdownLinkProps extends ComponentPropsWithoutRef<'a'>, ExtraProps {}
+
+function MarkdownLink({ href, target, rel, children, ...rest }: IMarkdownLinkProps) {
   const routes = useAppRoutes();
   const { internalTo, isExternalHttp } = resolveLink(href, routes);
 
