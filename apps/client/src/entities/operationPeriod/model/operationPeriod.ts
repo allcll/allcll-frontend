@@ -1,7 +1,7 @@
-export type OperationType = 'TIMETABLE' | 'BASKETS' | 'SIMULATION' | 'LIVE' | 'PRESEAT';
+import type { PeriodType } from '@allcll/common';
 
 export interface IOperationPeriodDetail {
-  operationType: OperationType;
+  operationType: PeriodType;
   startDate: string;
   endDate: string;
   message: string | null;

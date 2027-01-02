@@ -2,7 +2,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useToastNotification } from '@allcll/common';
 import { fetchJsonOnAPI, fetchOnAPI } from '@/utils/api';
 import { addRequestLog } from '@/utils/log/adminApiLogs';
-import { OPERATION_TYPE_LABEL, type OperationType } from '@allcll/common';
+import { runSequentialWrites } from '@/utils/sequentialWrite';
+import {
+  COURSE_SCHEDULE_TYPE_LABEL,
+  COURSE_SCHEDULE_TYPES,
+  OPERATION_TYPE_LABEL,
+  type OperationType,
+  type PeriodType,
+} from '@allcll/common';
 
 export const SERVICE_OPERATION_TYPES: OperationType[] = ['TIMETABLE', 'BASKETS', 'SIMULATION', 'LIVE', 'PRESEAT'];
 
@@ -11,8 +18,13 @@ export const SERVICE_OPERATIONS = SERVICE_OPERATION_TYPES.map(operationType => (
   label: OPERATION_TYPE_LABEL[operationType],
 }));
 
+export const COURSE_SCHEDULE_OPERATIONS = COURSE_SCHEDULE_TYPES.map(operationType => ({
+  operationType,
+  label: COURSE_SCHEDULE_TYPE_LABEL[operationType],
+}));
+
 export interface IOperationPeriodDetail {
-  operationType: OperationType;
+  operationType: PeriodType;
   startDate: string; // LocalDateTime (YYYY-MM-DDTHH:mm:ss)
   endDate: string;
   message: string | null;
@@ -25,7 +37,7 @@ export interface IOperationPeriodsResponse {
 }
 
 export interface IOperationPeriodRequest {
-  operationType: OperationType;
+  operationType: PeriodType;
   startDate: string;
   endDate: string;
   message: string | null;
@@ -66,11 +78,8 @@ export function useSaveOperationPeriods() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ semesterCode, periods }: { semesterCode: string; periods: IOperationPeriodRequest[] }) => {
-      for (const period of periods) {
-        await postOperationPeriod(semesterCode, period);
-      }
-    },
+    mutationFn: ({ semesterCode, periods }: { semesterCode: string; periods: IOperationPeriodRequest[] }) =>
+      runSequentialWrites(periods, period => postOperationPeriod(semesterCode, period)),
     onSuccess: () => {
       toast('서비스 운영 기간이 저장되었습니다.', 'operation-period-save-success');
     },

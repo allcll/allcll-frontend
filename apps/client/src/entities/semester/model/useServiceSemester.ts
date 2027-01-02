@@ -9,7 +9,7 @@ import type { ServicePeriod, ServiceSemesters } from '@/entities/semester/api/se
 /**
  * 서비스의 운영 기간을 조회합니다. serviceId 를 넘기면 해당 서비스만 골라 돌려줍니다.
  *
- * 어드민에서 기간을 등록하지 않은 서비스는 목록에 없으며, 이 경우 사용하는 쪽에서 제한 없이 엽니다.
+ * 어드민에서 기간을 등록하지 않은 서비스는 목록에 없습니다. 이때 열지 닫을지는 useServiceStatus 가 정합니다.
  */
 function useServiceSemester(serviceId?: string) {
   const query = useOperationPeriods();

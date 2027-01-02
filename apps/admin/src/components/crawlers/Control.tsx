@@ -1,35 +1,24 @@
 import { useState } from 'react';
-import { SEAT_UTILS_OPTIONS, SeatUtilsType, useCheckCrawlerSeat } from '@/hooks/server/crawlers/useSeatCrawlers';
+import { SEAT_UTILS_OPTIONS, SeatUtilsType } from '@/hooks/server/crawlers/useSeatCrawlers';
 import { useCheckSseScheduler } from '@/hooks/server/sse/useSeatScheduler';
 
 import { useAdminActions } from '@/hooks/useAdminActions';
 import ControlRow from './ControlRow';
 import { useCheckAdminSession } from '@/hooks/server/session/useAdminSession';
 import { Card, Chip, Flex } from '@allcll/allcll-ui';
-import { CRAWLER_SEASON_DATE } from '@allcll/common';
+import { useSeatCrawler } from '@/hooks/useSeatCrawler';
 import SectionHeader from '../common/SectionHeader';
-
-const SEASON_DATE = new Date(CRAWLER_SEASON_DATE);
 
 function Control() {
   const serviceActions = useAdminActions();
   const [seatGrade, setSeatGrade] = useState<SeatUtilsType>('TOTAL');
 
   const { data: isActiveSession } = useCheckAdminSession();
-  const { data: seatStatus } = useCheckCrawlerSeat();
   const { data: isActiveSse } = useCheckSseScheduler();
-
-  const isSeatActive = seatStatus?.isActive ?? false;
-  const isBeforeSeasonDeadline = new Date() > SEASON_DATE;
+  const seatCrawler = useSeatCrawler(seatGrade);
 
   const toggleSession = () =>
     isActiveSession?.some(session => session.isActive) ? serviceActions.session.stop() : serviceActions.session.start();
-
-  const toggleSeat = () => {
-    if (isSeatActive) return serviceActions.seat.stop();
-    if (isBeforeSeasonDeadline) return serviceActions.seat.start(seatGrade);
-    return serviceActions.seat.startSeason(seatGrade);
-  };
 
   const toggleSse = () => (isActiveSse ? serviceActions.sse.stop() : serviceActions.sse.start());
 
@@ -46,18 +35,24 @@ function Control() {
 
         <div className="space-y-3">
           <ControlRow
-            label={isBeforeSeasonDeadline ? '일반 여석 크롤링' : '계절 여석 크롤링'}
-            checked={isSeatActive}
-            onToggle={toggleSeat}
+            label={seatCrawler.label}
+            checked={seatCrawler.isActive}
+            onToggle={seatCrawler.toggle}
+            disabled={seatCrawler.isStartBlocked}
           />
+          {seatCrawler.isSemesterError && (
+            <p className="text-sm text-danger-500">
+              현재 학기를 불러오지 못해 여석 크롤링을 켤 수 없습니다. 새로고침 후 다시 시도해주세요.
+            </p>
+          )}
           {/* 실행 중 학년 변경은 진행 중인 크롤링에 반영되지 않으므로 비활성화 */}
-          <Flex wrap gap={2} className={isSeatActive ? 'opacity-50 pointer-events-none' : ''}>
+          <Flex wrap gap={2} className={seatCrawler.isActive ? 'opacity-50 pointer-events-none' : ''}>
             {SEAT_UTILS_OPTIONS.map(({ value, label }) => (
               <Chip
                 key={value}
                 label={label}
                 selected={seatGrade === value}
-                disabled={isSeatActive}
+                disabled={seatCrawler.isActive}
                 onClick={() => setSeatGrade(value)}
               />
             ))}

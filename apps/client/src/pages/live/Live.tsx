@@ -2,12 +2,13 @@ import useMobile from '@/shared/lib/useMobile';
 import LivePinnedCourses from '@/widgets/live/pin/ui/LivePinnedCourses';
 import PreSeat from '@/widgets/live/preSeat/ui/PreSeatComponent';
 import PinSearchSideBar from '@/widgets/live/pin/ui/PinSearchSideBar';
-import { Flex, Grid, TextLink } from '@allcll/allcll-ui';
+import { Flex, Grid, LoadingState, TextLink } from '@allcll/allcll-ui';
 import PinSearchBottomSheet from '@/widgets/live/pin/ui/PinSearchBottomSheet';
 import RealtimeTable from '@/widgets/live/board/ui/RealtimeTable';
 import useAlarmModalStore from '@/features/live/pin/model/useAlarmModalStore';
 import usePreSeatGate from '@/entities/seat/model/usePreSeatGate';
 import usePreRealSeats from '@/entities/seat/api/usePreRealSeats';
+import { useLiveTableTitle } from '@/widgets/live/board/model/useLiveTableTitle';
 import PageContainer from '@/shared/ui/PageContainer';
 import PageHeader from '@/shared/ui/PageHeader';
 import PageHelmet from '@/shared/ui/PageHelmet';
@@ -16,8 +17,8 @@ function Live() {
   const isSearchOpen = useAlarmModalStore(state => state.isSearchOpen);
   const setIsSearchOpen = useAlarmModalStore(state => state.setIsSearchOpen);
   const isMobile = useMobile();
-  const { data: preSeats } = usePreRealSeats();
-  const { isPreSeatAvailable } = usePreSeatGate({ hasSeats: !!preSeats?.length });
+  const { data: preSeats, isFetched: isSeatsFetched } = usePreRealSeats();
+  const { isPreSeatAvailable, isPreSeatLoading } = usePreSeatGate({ hasSeats: !!preSeats?.length, isSeatsFetched });
 
   return (
     <>
@@ -41,7 +42,7 @@ function Live() {
             <LivePinnedCourses />
 
             <Grid columns={{ base: 1 }} gap={4}>
-              <LiveMainContent isPreSeatAvailable={isPreSeatAvailable} />
+              <LiveMainContent isPreSeatAvailable={isPreSeatAvailable} isPreSeatLoading={isPreSeatLoading} />
             </Grid>
           </Flex>
         </PageContainer>
@@ -54,12 +55,23 @@ function Live() {
 
 export default Live;
 
-function LiveMainContent({ isPreSeatAvailable }: { isPreSeatAvailable: boolean }) {
+interface ILiveMainContent {
+  isPreSeatAvailable: boolean;
+  isPreSeatLoading: boolean;
+}
+
+function LiveMainContent({ isPreSeatAvailable, isPreSeatLoading }: ILiveMainContent) {
+  const tableTitle = useLiveTableTitle();
+
+  if (isPreSeatLoading) {
+    return <LoadingState title="데이터를 불러오는 중입니다." className="py-16" />;
+  }
+
   if (isPreSeatAvailable) {
     return <PreSeat />;
   }
 
-  return <RealtimeTable title="교양과목" />;
+  return <RealtimeTable title={tableTitle} />;
 }
 
 function SearchOverlay({ isMobile, isOpen, onClose }: { isMobile: boolean; isOpen: boolean; onClose: () => void }) {

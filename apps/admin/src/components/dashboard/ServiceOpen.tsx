@@ -1,8 +1,11 @@
 import { Badge, Card, Flex, Grid, SupportingText, Spinner } from '@allcll/allcll-ui';
 import SectionHeader from '../common/SectionHeader';
-import { OPERATION_TYPE_LABEL } from '@allcll/common';
+import { PERIOD_TYPE_LABEL, type PeriodType } from '@allcll/common';
 import { SERVICE_OPERATION_TYPES, useOperationPeriods } from '@/hooks/server/service/useOperationPeriod';
 import { formatDateTime, toDateString } from '@/utils/formatTime';
+
+// 운영 기간 응답에는 학교 일정도 섞여 오므로 서비스 기간만 골라 보여줍니다.
+const SERVICE_TYPE_SET = new Set<PeriodType>(SERVICE_OPERATION_TYPES);
 
 const isOpen = (now: Date, startDate: string, endDate: string) => {
   return now >= new Date(startDate) && now <= new Date(endDate);
@@ -29,7 +32,7 @@ function ServiceOpenContent() {
     return <SupportingText className="text-danger-500">불러오지 못했습니다.</SupportingText>;
   }
 
-  const periods = (data ?? []).filter(period => SERVICE_OPERATION_TYPES.includes(period.operationType));
+  const periods = (data ?? []).filter(period => SERVICE_TYPE_SET.has(period.operationType));
 
   if (periods.length === 0) {
     return <SupportingText>등록된 운영 기간이 없습니다.</SupportingText>;
@@ -46,7 +49,7 @@ function ServiceOpenContent() {
           <Card key={operationType}>
             <Flex align="start" justify="between">
               <span className="text-sm font-medium text-gray-700">
-                {OPERATION_TYPE_LABEL[operationType] ?? operationType}
+                {PERIOD_TYPE_LABEL[operationType] ?? operationType}
               </span>
               <Badge color={open ? 'success' : 'danger'}>{open ? 'OPEN' : 'CLOSED'}</Badge>
             </Flex>

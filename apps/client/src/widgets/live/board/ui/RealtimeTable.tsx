@@ -18,9 +18,11 @@ import { SSEType } from '@/features/live/common/api/useSSEManager.ts';
 import NetworkError from '../../_errors/ui/NetworkError.tsx';
 import ZeroListError from '../../_errors/ui/ZeroListError.tsx';
 import PreSeatWillAvailable from '../../_errors/ui/PreSeatWillAvailable.tsx';
+import OutOfSessionTime from '@/widgets/live/_errors/ui/OutOfSessionTime';
 import SystemChecking from '../../_errors/ui/SystemChecking';
 import { useLiveTableStore } from '../model/useLiveTableColumnStore.ts';
 import useServiceSemester from '@/entities/semester/model/useServiceSemester.ts';
+import { useLiveSession } from '@/entities/operationPeriod/model/useLiveSession';
 
 interface IRealtimeTable {
   title: string;
@@ -82,11 +84,27 @@ function SubjectBody({ tableTitles }: Readonly<{ tableTitles: HeadTitle<SseSubje
   const isFinishLive = data && 'service' in data && data.service && !data.service.withinPeriod ? data.service : null;
   const sseState = useSSEState(state => state.sseState);
 
+  const { status: sessionStatus, nextSessionDay } = useLiveSession();
+
   if (MAINTENANCE) {
     return (
       <tr>
         <td colSpan={HeadTitles.length}>
-          <SystemChecking />;
+          <SystemChecking />
+        </td>
+      </tr>
+    );
+  }
+
+  if (sessionStatus === 'waiting' || sessionStatus === 'finished') {
+    return (
+      <tr>
+        <td colSpan={HeadTitles.length} className="text-center">
+          {sessionStatus === 'finished' ? (
+            <PreSeatWillAvailable />
+          ) : (
+            <OutOfSessionTime nextSessionDay={nextSessionDay} />
+          )}
         </td>
       </tr>
     );

@@ -1,11 +1,11 @@
 import { NavLink } from 'react-router-dom';
 import { Button, NotificationIcon } from '@allcll/allcll-ui';
-import useServiceSemester from '@/entities/semester/model/useServiceSemester';
+import useServiceStatus from '@/entities/semester/model/useServiceStatus';
 
 function GotoLive() {
-  const { data } = useServiceSemester('live');
+  const { status } = useServiceStatus('live');
 
-  if (data && 'service' in data && data.service && !data.service.withinPeriod) return null;
+  if (status !== 'open') return null;
 
   return (
     <Button asChild variant="outlined" color="primary" size="medium" className="w-fit">
