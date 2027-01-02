@@ -19,6 +19,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
+  /* CI 작업이 시간 초과로 취소되면 보고서가 업로드되지 않아, 그 전에 종료되도록 설정 */
+  maxFailures: process.env.CI ? 3 : 0,
+  globalTimeout: process.env.CI ? 10 * 60 * 1000 : 0,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
